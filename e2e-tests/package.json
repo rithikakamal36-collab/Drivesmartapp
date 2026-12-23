@@ -1,0 +1,23 @@
+{
+  "name": "drivesmart-e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "400-case E2E, API, Vulnerability, and Load Testing Suite for DriveSmart (React Web App + PHP Backend + Android App)",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/run-all.js --suite=all",
+    "test:web": "node scripts/run-all.js --suite=web",
+    "test:android": "node scripts/run-all.js --suite=android",
+    "test:api": "node scripts/run-all.js --suite=api",
+    "test:security": "node scripts/run-all.js --suite=security",
+    "test:load": "node scripts/run-all.js --suite=load",
+    "report": "node scripts/generate-report.js",
+    "merge-reports": "node scripts/merge-reports.js",
+    "appium:server": "npx appium --port 4723 --relaxed-security"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "selenium-webdriver": "^4.27.0",
+    "webdriverio": "^9.7.0"
+  }
+}
