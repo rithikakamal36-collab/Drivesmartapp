@@ -166,11 +166,12 @@ export async function runWebSuite() {
         return { note: `Loaded ${currentUrl} (${bodyText.length} chars)` }
       },
       () => {
-        assert(appTsx.includes(`path="${r.path}"`), `App.tsx missing route "${r.path}"`)
+        const staticPattern = r.path.replace('/1/', '/:testId/')
+        assert(appTsx.includes(`path="${r.path}"`) || appTsx.includes(`path="${staticPattern}"`), `App.tsx missing route "${r.path}"`)
         if (r.protected) {
           assert(appTsx.includes('ProtectedRoute') || appTsx.includes('UserProtected'), 'Protected routes missing guard wrapper')
         }
-        return { note: 'Verified route definition in App.tsx (static mode)' }
+        return { note: `Verified route definition "${staticPattern}" in App.tsx (static mode)` }
       }
     )
   }
@@ -331,7 +332,7 @@ export async function runWebSuite() {
       },
       () => {
         const f = safeReadFile(path.join(CONFIG.webAppDir, 'src', 'pages', 'UserSignupPage.tsx')) || ''
-        assert(f.includes('signup') && f.includes('input'), 'UserSignupPage missing expected form')
+        assert(f.toLowerCase().includes('signup') && f.toLowerCase().includes('input'), 'UserSignupPage missing expected form')
         return { note: 'Signup form verified statically' }
       }
     )

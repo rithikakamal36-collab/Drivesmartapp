@@ -1,0 +1,4044 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-23T07:36:40.244Z",
+    "durationMs": 100925,
+    "total": 400,
+    "passed": 360,
+    "failed": 40,
+    "skipped": 0,
+    "bySuite": {
+      "web-selenium": {
+        "total": 140,
+        "passed": 123,
+        "failed": 17,
+        "skipped": 0
+      },
+      "android-appium": {
+        "total": 80,
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0
+      },
+      "api-php": {
+        "total": 80,
+        "passed": 79,
+        "failed": 1,
+        "skipped": 0
+      },
+      "security-vuln": {
+        "total": 60,
+        "passed": 38,
+        "failed": 22,
+        "skipped": 0
+      },
+      "load-perf": {
+        "total": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "TC-WEB-001",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/\" (Landing Page) renders publicly",
+      "status": "passed",
+      "durationMs": 673,
+      "message": "Loaded http://127.0.0.1:5173/ (646 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-002",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/role\" (Role Selection Page) renders publicly",
+      "status": "passed",
+      "durationMs": 325,
+      "message": "Loaded http://127.0.0.1:5173/role (0 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-003",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/login\" (User Login Page) renders publicly",
+      "status": "passed",
+      "durationMs": 325,
+      "message": "Loaded http://127.0.0.1:5173/login (0 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-004",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/signup\" (User Signup Page) renders publicly",
+      "status": "passed",
+      "durationMs": 343,
+      "message": "Loaded http://127.0.0.1:5173/signup (0 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-005",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/forgot-password\" (User Forgot Password Page) renders publicly",
+      "status": "passed",
+      "durationMs": 322,
+      "message": "Loaded http://127.0.0.1:5173/forgot-password (0 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-006",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/admin/login\" (Admin Login Page) renders publicly",
+      "status": "passed",
+      "durationMs": 324,
+      "message": "Loaded http://127.0.0.1:5173/admin/login (0 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-007",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/admin/forgot-password\" (Admin Forgot Password Page) renders publicly",
+      "status": "passed",
+      "durationMs": 313,
+      "message": "Loaded http://127.0.0.1:5173/admin/forgot-password (0 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-008",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/subscription\" (Subscription Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 323,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-009",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/dashboard\" (User Dashboard Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 346,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-010",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/book-slot\" (Book Slot Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 381,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-011",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/bookings\" (My Bookings Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 405,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-012",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/tests\" (Practice Tests Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 322,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-013",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/tests/1/review\" (Reviewer Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 331,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-014",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/tests/1/take\" (Quiz Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 310,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-015",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/ai-result\" (AI Result Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 317,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-016",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/flashcards\" (Flashcards Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 324,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-017",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/profile\" (Profile Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 330,
+      "message": "Loaded http://127.0.0.1:5173/login (154 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-018",
+      "suite": "web-selenium",
+      "category": "Routing",
+      "title": "Route \"/admin/dashboard\" (Admin Dashboard Page) enforces auth guard",
+      "status": "passed",
+      "durationMs": 327,
+      "message": "Loaded http://127.0.0.1:5173/admin/login (151 chars)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-019",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/does-not-exist\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 358,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-020",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/admin/secret\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 368,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-021",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/users/999\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 371,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-022",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/booking/cancel\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 366,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-023",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/api/hack\" redirects safely to Landing",
+      "status": "failed",
+      "durationMs": 413,
+      "message": "Unexpected fallback URL: http://127.0.0.1:5173/api/hack",
+      "screenshot": "screenshots/TC-WEB-023.png"
+    },
+    {
+      "id": "TC-WEB-024",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/test/invalid\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 339,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-025",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/dashboard/settings\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 350,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-026",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/random-path\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 354,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-027",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/login/extra\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 336,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-028",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/signup/step2\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 345,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-029",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/flashcards/999\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 358,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-030",
+      "suite": "web-selenium",
+      "category": "Routing-Fallback",
+      "title": "Unknown path \"/profile/admin\" redirects safely to Landing",
+      "status": "passed",
+      "durationMs": 367,
+      "message": "Fallback redirected to http://127.0.0.1:5173/",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-031",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Landing page renders without horizontal overflow on Desktop 1920x1080",
+      "status": "passed",
+      "durationMs": 324,
+      "message": "Viewport 1920x1080 OK",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-032",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Login page renders cleanly on Desktop 1920x1080",
+      "status": "passed",
+      "durationMs": 383,
+      "message": "2 inputs visible at 1920x1080",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-033",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Landing page renders without horizontal overflow on Laptop 1366x768",
+      "status": "passed",
+      "durationMs": 326,
+      "message": "Viewport 1366x768 OK",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-034",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Login page renders cleanly on Laptop 1366x768",
+      "status": "passed",
+      "durationMs": 385,
+      "message": "2 inputs visible at 1366x768",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-035",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Landing page renders without horizontal overflow on Tablet Landscape 1024x768",
+      "status": "passed",
+      "durationMs": 315,
+      "message": "Viewport 1024x768 OK",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-036",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Login page renders cleanly on Tablet Landscape 1024x768",
+      "status": "passed",
+      "durationMs": 380,
+      "message": "2 inputs visible at 1024x768",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-037",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Landing page renders without horizontal overflow on Tablet Portrait 768x1024",
+      "status": "passed",
+      "durationMs": 315,
+      "message": "Viewport 768x1024 OK",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-038",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Login page renders cleanly on Tablet Portrait 768x1024",
+      "status": "passed",
+      "durationMs": 380,
+      "message": "2 inputs visible at 768x1024",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-039",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Landing page renders without horizontal overflow on Mobile Large 414x896",
+      "status": "passed",
+      "durationMs": 666,
+      "message": "Viewport 414x896 OK",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-040",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Login page renders cleanly on Mobile Large 414x896",
+      "status": "passed",
+      "durationMs": 720,
+      "message": "2 inputs visible at 414x896",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-041",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Landing page renders without horizontal overflow on Mobile Small 375x667",
+      "status": "passed",
+      "durationMs": 682,
+      "message": "Viewport 375x667 OK",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-042",
+      "suite": "web-selenium",
+      "category": "Responsive",
+      "title": "Login page renders cleanly on Mobile Small 375x667",
+      "status": "passed",
+      "durationMs": 743,
+      "message": "2 inputs visible at 375x667",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-043",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Empty email and password",
+      "status": "passed",
+      "durationMs": 727,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-044",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Valid email with empty password",
+      "status": "passed",
+      "durationMs": 771,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-045",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Empty email with valid password",
+      "status": "passed",
+      "durationMs": 753,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-046",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Malformed email without @",
+      "status": "passed",
+      "durationMs": 816,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-047",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Malformed email without domain",
+      "status": "passed",
+      "durationMs": 786,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-048",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Email with leading spaces",
+      "status": "passed",
+      "durationMs": 779,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-049",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Email with trailing spaces",
+      "status": "passed",
+      "durationMs": 774,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-050",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Email uppercase normalization",
+      "status": "passed",
+      "durationMs": 828,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-051",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Single character password",
+      "status": "passed",
+      "durationMs": 765,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-052",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: SQLi payload in email",
+      "status": "passed",
+      "durationMs": 786,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-053",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: SQLi comment payload in email",
+      "status": "passed",
+      "durationMs": 756,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-054",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: XSS script tag in email",
+      "status": "passed",
+      "durationMs": 770,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-055",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: XSS img onerror in password",
+      "status": "passed",
+      "durationMs": 782,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-056",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Very long email (256 chars)",
+      "status": "passed",
+      "durationMs": 888,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-057",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Very long password (300 chars)",
+      "status": "passed",
+      "durationMs": 933,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-058",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Unicode characters in password",
+      "status": "passed",
+      "durationMs": 773,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-059",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Null byte string in email",
+      "status": "passed",
+      "durationMs": 759,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-060",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: JSON special chars in password",
+      "status": "passed",
+      "durationMs": 779,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-061",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Invalid credentials error handling",
+      "status": "passed",
+      "durationMs": 780,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-062",
+      "suite": "web-selenium",
+      "category": "Auth-UserLogin",
+      "title": "User Login: Tab navigation across login fields",
+      "status": "passed",
+      "durationMs": 748,
+      "message": "Handled safely; stayed on http://127.0.0.1:5173/login",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-063",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Empty form submission blocked",
+      "status": "passed",
+      "durationMs": 394,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-064",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Missing name shows validation feedback",
+      "status": "passed",
+      "durationMs": 370,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-065",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Missing email shows validation feedback",
+      "status": "passed",
+      "durationMs": 353,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-066",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Missing password shows validation feedback",
+      "status": "passed",
+      "durationMs": 374,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-067",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Invalid email format rejected",
+      "status": "passed",
+      "durationMs": 363,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-068",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Short password (<6 chars) rejected",
+      "status": "passed",
+      "durationMs": 362,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-069",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Password mismatch rejected",
+      "status": "passed",
+      "durationMs": 359,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-070",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Whitespace-only name rejected",
+      "status": "passed",
+      "durationMs": 349,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-071",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: XSS payload in name safely escaped",
+      "status": "passed",
+      "durationMs": 373,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-072",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: SQLi payload in name safely handled",
+      "status": "passed",
+      "durationMs": 374,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-073",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Long name (200 chars) handled",
+      "status": "passed",
+      "durationMs": 363,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-074",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Duplicate email handling",
+      "status": "passed",
+      "durationMs": 368,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-075",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Email uppercase input accepted/normalized",
+      "status": "passed",
+      "durationMs": 374,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-076",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Password visibility toggle works",
+      "status": "passed",
+      "durationMs": 367,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-077",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Special characters in password allowed",
+      "status": "passed",
+      "durationMs": 384,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-078",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Unicode name supported",
+      "status": "passed",
+      "durationMs": 366,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-079",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Submit button accessible by keyboard",
+      "status": "passed",
+      "durationMs": 358,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-080",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Link back to login page navigates to /login",
+      "status": "passed",
+      "durationMs": 722,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-081",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: Form labels present for inputs",
+      "status": "passed",
+      "durationMs": 411,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-082",
+      "suite": "web-selenium",
+      "category": "Auth-Signup",
+      "title": "User Signup: No unhandled console errors on signup page",
+      "status": "passed",
+      "durationMs": 363,
+      "message": "Signup page verified (4 inputs)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-083",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login page renders email and password fields",
+      "status": "failed",
+      "durationMs": 382,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-083.png"
+    },
+    {
+      "id": "TC-WEB-084",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login rejects empty credentials",
+      "status": "failed",
+      "durationMs": 374,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-084.png"
+    },
+    {
+      "id": "TC-WEB-085",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login rejects invalid email format",
+      "status": "failed",
+      "durationMs": 374,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-085.png"
+    },
+    {
+      "id": "TC-WEB-086",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login rejects SQLi email payload",
+      "status": "failed",
+      "durationMs": 365,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-086.png"
+    },
+    {
+      "id": "TC-WEB-087",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login rejects XSS payload",
+      "status": "failed",
+      "durationMs": 364,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-087.png"
+    },
+    {
+      "id": "TC-WEB-088",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login rejects wrong password",
+      "status": "failed",
+      "durationMs": 366,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-088.png"
+    },
+    {
+      "id": "TC-WEB-089",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin login links to admin forgot password",
+      "status": "failed",
+      "durationMs": 381,
+      "message": "Page /admin/login rendered empty body",
+      "screenshot": "screenshots/TC-WEB-089.png"
+    },
+    {
+      "id": "TC-WEB-090",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin forgot password page renders",
+      "status": "failed",
+      "durationMs": 367,
+      "message": "Page /admin/forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-090.png"
+    },
+    {
+      "id": "TC-WEB-091",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin forgot password rejects empty email",
+      "status": "failed",
+      "durationMs": 356,
+      "message": "Page /admin/forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-091.png"
+    },
+    {
+      "id": "TC-WEB-092",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin forgot password rejects invalid email",
+      "status": "failed",
+      "durationMs": 374,
+      "message": "Page /admin/forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-092.png"
+    },
+    {
+      "id": "TC-WEB-093",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Admin forgot password has password field",
+      "status": "failed",
+      "durationMs": 381,
+      "message": "Page /admin/forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-093.png"
+    },
+    {
+      "id": "TC-WEB-094",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "User forgot password page renders",
+      "status": "failed",
+      "durationMs": 390,
+      "message": "Page /forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-094.png"
+    },
+    {
+      "id": "TC-WEB-095",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "User forgot password rejects empty email",
+      "status": "failed",
+      "durationMs": 376,
+      "message": "Page /forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-095.png"
+    },
+    {
+      "id": "TC-WEB-096",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "User forgot password rejects invalid email",
+      "status": "failed",
+      "durationMs": 380,
+      "message": "Page /forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-096.png"
+    },
+    {
+      "id": "TC-WEB-097",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "User forgot password links back to /login",
+      "status": "failed",
+      "durationMs": 369,
+      "message": "Page /forgot-password rendered empty body",
+      "screenshot": "screenshots/TC-WEB-097.png"
+    },
+    {
+      "id": "TC-WEB-098",
+      "suite": "web-selenium",
+      "category": "Auth-Admin-Recovery",
+      "title": "Role selection page displays User and Admin options",
+      "status": "failed",
+      "durationMs": 375,
+      "message": "Page /role rendered empty body",
+      "screenshot": "screenshots/TC-WEB-098.png"
+    },
+    {
+      "id": "TC-WEB-099",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"LandingPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "93 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-100",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"RoleSelectionPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "55 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-101",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"UserLoginPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "129 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-102",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"UserSignupPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "144 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-103",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"UserForgotPasswordPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "104 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-104",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"AdminLoginPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "119 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-105",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"AdminForgotPasswordPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "104 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-106",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"SubscriptionPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "95 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-107",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"UserDashboardPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "243 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-108",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"BookSlotPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "249 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-109",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"MyBookingsPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "329 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-110",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"PracticeTestsPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "198 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-111",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"ReviewerPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "134 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-112",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"QuizPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "210 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-113",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"AiResultPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "146 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-114",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"FlashcardsPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "175 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-115",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"ProfilePage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "273 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-116",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"AdminDashboardPage.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "294 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-117",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"../layouts/UserLayout.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "195 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-118",
+      "suite": "web-selenium",
+      "category": "UI-Components",
+      "title": "Component \"../layouts/AdminLayout.tsx\" exists, exports cleanly, and has no debug artifacts",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "51 lines verified",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-119",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "index.html declares lang attribute",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-120",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "index.html has document <title>",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-121",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "index.html has UTF-8 charset",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-122",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "index.html has viewport meta tag",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-123",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "Root mount div #root exists",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-124",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "Main entry module loaded in index.html",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-125",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "ToastProvider wraps application routes",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-126",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "AuthProvider wraps application routes",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-127",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "React Suspense lazy loading enabled",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-128",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "Button component exists in ui kit",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-129",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "Input component exists in ui kit",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-130",
+      "suite": "web-selenium",
+      "category": "Accessibility-Semantics",
+      "title": "Modal component exists in ui kit",
+      "status": "passed",
+      "durationMs": 4,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-131",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "Landing page loads under 5s budget",
+      "status": "passed",
+      "durationMs": 81,
+      "message": "Completed in 81ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-132",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "Landing page contains non-empty headings",
+      "status": "passed",
+      "durationMs": 75,
+      "message": "Completed in 75ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-133",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "No severe JavaScript console errors on Landing",
+      "status": "passed",
+      "durationMs": 64,
+      "message": "Completed in 64ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-134",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "No severe JavaScript console errors on /login",
+      "status": "passed",
+      "durationMs": 40,
+      "message": "Completed in 40ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-135",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "Browser back/forward navigation works across public routes",
+      "status": "passed",
+      "durationMs": 291,
+      "message": "Completed in 291ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-136",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "localStorage starts clean without leaked auth tokens",
+      "status": "passed",
+      "durationMs": 57,
+      "message": "Completed in 57ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-137",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "Pressing Enter inside empty login form stays on /login",
+      "status": "passed",
+      "durationMs": 639,
+      "message": "Completed in 639ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-138",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "Page refresh on /login preserves route",
+      "status": "passed",
+      "durationMs": 56,
+      "message": "Completed in 56ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-139",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "Web app source contains Vite proxy config for /api",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Vite proxy configuration confirmed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-WEB-140",
+      "suite": "web-selenium",
+      "category": "Hygiene",
+      "title": "No TypeScript @ts-ignore suppressions across web-app/src",
+      "status": "passed",
+      "durationMs": 43,
+      "message": "Scanned 44 source files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-001",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".MainActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .MainActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-002",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".RoleSelectionActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .RoleSelectionActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-003",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".userlogin\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .userlogin in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-004",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".user_signup\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .user_signup in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-005",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".user_forgotpassword\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .user_forgotpassword in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-006",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".AdminLoginActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .AdminLoginActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-007",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".AdminDashboardActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .AdminDashboardActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-008",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".User_homepage\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .User_homepage in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-009",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".SubscriptionActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .SubscriptionActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-010",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_book_slot\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_book_slot in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-011",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_my_bookings\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_my_bookings in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-012",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_practice_test\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_practice_test in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-013",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_question\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_question in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-014",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_test\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_test in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-015",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_roadtest\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_roadtest in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-016",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".ReviewerActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .ReviewerActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-017",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".FlashcardsActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .FlashcardsActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-018",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".AiResultActivity\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .AiResultActivity in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-019",
+      "suite": "android-appium",
+      "category": "Manifest-Activities",
+      "title": "Activity \".activity_profile\" declared in AndroidManifest.xml",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Verified .activity_profile in AndroidManifest.xml",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-020",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_main.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "81 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-021",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_role_selection.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "154 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-022",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_userlogin.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "196 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-023",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_user_signup.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "201 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-024",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_user_forgotpassword.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "167 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-025",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_admin_login.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "147 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-026",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_admin_forgotpassword.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "147 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-027",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_admin_dashboard.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "80 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-028",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_user_homepage.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "37 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-029",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_book_slot.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "354 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-030",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_practice_test.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "524 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-031",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_question.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "115 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-032",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_test.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "117 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-033",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_roadtest.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "81 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-034",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_reviewer.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "93 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-035",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_flashcards.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "412 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-036",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_ai_result.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "219 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-037",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_profile.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "382 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-038",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"activity_subscription.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "364 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-039",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_home.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "411 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-040",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_book_slot.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "218 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-041",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_my_bookings.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "113 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-042",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_booked_slots.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "6 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-043",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_user_list.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "6 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-044",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_profile.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "396 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-045",
+      "suite": "android-appium",
+      "category": "UI-Layouts",
+      "title": "Layout \"fragment_rules.xml\" exists and is well-formed XML",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "352 lines valid",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-046",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Splash screen displays appName and Get Started button",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/getStartedBtn verified in activity_main.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-047",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Splash screen displays car logo image",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/carImage verified in activity_main.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-048",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Role Selection shows User card",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/cardUser verified in activity_role_selection.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-049",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Role Selection shows Admin card",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Selector @+id/cardAdmin verified in activity_role_selection.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-050",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Login email input accepts text",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etEmail verified in activity_userlogin.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-051",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Login password input masks characters",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etPassword verified in activity_userlogin.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-052",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Login SHOW password toggle visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/tvShowPassword verified in activity_userlogin.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-053",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Login button clickable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/btnlogin verified in activity_userlogin.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-054",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Login Forgot Password link visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/tvForgotPassword verified in activity_userlogin.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-055",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Login Sign Up link visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/tvSignUp verified in activity_userlogin.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-056",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Signup name input visible",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Selector @+id/etName verified in activity_user_signup.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-057",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Signup email input visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etEmail verified in activity_user_signup.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-058",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Signup password input visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etPassword verified in activity_user_signup.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-059",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Signup confirm password input visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etConfirmPassword verified in activity_user_signup.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-060",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "User Signup submit button visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/btnSignUp verified in activity_user_signup.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-061",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Admin Login email input visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etAdminEmail verified in activity_admin_login.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-062",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Admin Login password input visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/etAdminPassword verified in activity_admin_login.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-063",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Admin Login button visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/btnAdminLogin verified in activity_admin_login.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-064",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Book Slot instructor spinner visible",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Selector @+id/spInstructor verified in fragment_book_slot.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-065",
+      "suite": "android-appium",
+      "category": "Appium-E2E",
+      "title": "Book Slot vehicle spinner visible",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Selector @+id/spVehicle verified in fragment_book_slot.xml (offline mode)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-066",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime1\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime1 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-067",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime2\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime2 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-068",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime3\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime3 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-069",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime4\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime4 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-070",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime5\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime5 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-071",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime6\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime6 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-072",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime7\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime7 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-073",
+      "suite": "android-appium",
+      "category": "Appium-BookSlot",
+      "title": "BookSlot time slot button \"btnTime8\" available and selectable",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Slot button @+id/btnTime8 verified in layout",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-074",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "App package ID is com.example.drivesmart",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-075",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "INTERNET permission declared in manifest",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-076",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "BILLING permission declared for subscriptions",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-077",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "MainActivity is exported launcher activity",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-078",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "Retrofit & Gson dependencies configured",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-079",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "Minimum SDK >= 24 (Android 7.0+)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed",
+      "screenshot": null
+    },
+    {
+      "id": "TC-AND-080",
+      "suite": "android-appium",
+      "category": "Android-Config",
+      "title": "BookSlot confirm button selector mapped (documents btnResetPassword ID bug)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Mapped real ID @+id/btnResetPassword (recommend renaming to btnConfirmBooking)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-001",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "login.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 15,
+      "message": "HTTP 200 in 14.0ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-002",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "login.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 7,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-003",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "login.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-004",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "login.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 18,
+      "message": "Latency 17.5ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-005",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "signup.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 10,
+      "message": "HTTP 200 in 9.7ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-006",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "signup.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-007",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "signup.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-008",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "signup.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Latency 7.9ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-009",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "forgot_password.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 55,
+      "message": "HTTP 200 in 54.7ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-010",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "forgot_password.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 7,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-011",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "forgot_password.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-012",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "forgot_password.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Latency 7.4ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-013",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "admin_login.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 16,
+      "message": "HTTP 200 in 16.4ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-014",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "admin_login.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-015",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "admin_login.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-016",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "admin_login.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 7,
+      "message": "Latency 6.6ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-017",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "admin_reset_password.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 23,
+      "message": "HTTP 200 in 23.3ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-018",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "admin_reset_password.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 16,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-019",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "admin_reset_password.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 20,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-020",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "admin_reset_password.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 15,
+      "message": "Latency 15.5ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-021",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "admin_get_bookings.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 40,
+      "message": "HTTP 200 in 39.2ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-022",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "admin_get_bookings.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-023",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "admin_get_bookings.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Safe JSON response: {\"success\":true,\"bookings\":[{\"id\":\"1\",\"user_name\":\"Nitisha Example\",\"p",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-024",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "admin_get_bookings.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Latency 6.2ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-025",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "admin_get_users.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 20,
+      "message": "HTTP 200 in 20.3ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-026",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "admin_get_users.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-027",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "admin_get_users.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 7,
+      "message": "Safe JSON response: {\"success\":true,\"users\":[{\"id\":\"14\",\"name\":\"charu\",\"email\":\"charu1@gma",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-028",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "admin_get_users.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Latency 6.0ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-029",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "book_slot.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "HTTP 200 in 5.9ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-030",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "book_slot.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-031",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "book_slot.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-032",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "book_slot.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "Latency 4.8ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-033",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "cancel_booking.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 24,
+      "message": "HTTP 200 in 23.7ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-034",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "cancel_booking.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 7,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-035",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "cancel_booking.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"booking_id and email required\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-036",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "cancel_booking.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Latency 5.9ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-037",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "reschedule_booking.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 26,
+      "message": "HTTP 200 in 26.5ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-038",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "reschedule_booking.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 10,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-039",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "reschedule_booking.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"booking_id,email,new_date,new_time,instruc",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-040",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "reschedule_booking.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "Latency 5.6ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-041",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_user_bookings.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "HTTP 200 in 7.6ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-042",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_user_bookings.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-043",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_user_bookings.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Email required\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-044",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_user_bookings.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 17,
+      "message": "Latency 16.3ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-045",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_user_dashboard.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 44,
+      "message": "HTTP 200 in 44.2ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-046",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_user_dashboard.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-047",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_user_dashboard.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 13,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"user_id required\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-048",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_user_dashboard.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 19,
+      "message": "Latency 18.6ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-049",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_user_test_stats.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 6,
+      "message": "HTTP 200 in 6.6ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-050",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_user_test_stats.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 27,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-051",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_user_test_stats.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Email required\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-052",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_user_test_stats.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 18,
+      "message": "Latency 17.3ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-053",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_tests.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 5,
+      "message": "HTTP 200 in 5.4ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-054",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_tests.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 22,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-055",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_tests.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 4,
+      "message": "Safe JSON response: {\"success\":true,\"tests\":[{\"id\":\"1\",\"test_name\":\"Traffic Signs Test\",\"d",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-056",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_tests.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 30,
+      "message": "Latency 29.5ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-057",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_test_questions.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 118,
+      "message": "HTTP 200 in 117.7ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-058",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_test_questions.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 49,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-059",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_test_questions.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 18,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid test ID\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-060",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_test_questions.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 34,
+      "message": "Latency 34.0ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-061",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_questions.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 41,
+      "message": "HTTP 200 in 41.3ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-062",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_questions.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 4,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-063",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_questions.php handles missing/invalid input safely without crash",
+      "status": "failed",
+      "durationMs": 27,
+      "message": "get_questions.php returned non-JSON body: <br />\n<b>Fatal error</b>:  Uncaught mysqli_sql_exception: Unknown column 'optio",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-064",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_questions.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Latency 8.6ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-065",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "save_test_result.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 64,
+      "message": "HTTP 200 in 63.2ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-066",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "save_test_result.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-067",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "save_test_result.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 10,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Invalid JSON\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-068",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "save_test_result.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 39,
+      "message": "Latency 38.7ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-069",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "get_profile.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 9,
+      "message": "HTTP 200 in 8.8ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-070",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "get_profile.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-071",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "get_profile.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Email or user_id required\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-072",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "get_profile.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 8,
+      "message": "Latency 7.9ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-073",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "update_profile.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 52,
+      "message": "HTTP 200 in 51.8ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-074",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "update_profile.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 13,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-075",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "update_profile.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 23,
+      "message": "Safe JSON response: {\"success\":false,\"message\":\"Email or user_id required\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-076",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "update_profile.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 16,
+      "message": "Latency 15.8ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-077",
+      "suite": "api-php",
+      "category": "API-Contract",
+      "title": "predict_result.php responds with HTTP status & valid JSON or exists cleanly",
+      "status": "passed",
+      "durationMs": 3,
+      "message": "HTTP 200 in 2.8ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-078",
+      "suite": "api-php",
+      "category": "API-Headers",
+      "title": "predict_result.php sets Content-Type: application/json",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "Content-Type: application/json",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-079",
+      "suite": "api-php",
+      "category": "API-Validation",
+      "title": "predict_result.php handles missing/invalid input safely without crash",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "Safe JSON response: {\"error\":\"Missing score parameters\"}",
+      "screenshot": null
+    },
+    {
+      "id": "TC-API-080",
+      "suite": "api-php",
+      "category": "API-Hygiene",
+      "title": "predict_result.php avoids fatal syntax issues / responds under 2s",
+      "status": "passed",
+      "durationMs": 2,
+      "message": "Latency 1.9ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-001",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "login.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "login.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-002",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "signup.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "signup.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-003",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "forgot_password.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "forgot_password.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-004",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "admin_login.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "admin_login.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-005",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "admin_reset_password.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "admin_reset_password.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-006",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "book_slot.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "book_slot.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-007",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "cancel_booking.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "cancel_booking.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-008",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "reschedule_booking.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "reschedule_booking.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-009",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "get_profile.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "failed",
+      "durationMs": 1,
+      "message": "Potential SQLi risk: get_profile.php interpolates variables into SQL query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-010",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "update_profile.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "update_profile.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-011",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "get_user_bookings.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "get_user_bookings.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-012",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "get_user_dashboard.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "get_user_dashboard.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-013",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "get_user_test_stats.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "get_user_test_stats.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-014",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "get_test_questions.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "get_test_questions.php uses prepared statements or static query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-015",
+      "suite": "security-vuln",
+      "category": "OWASP-A03-SQLi",
+      "title": "save_test_result.php uses parameterized prepared statements (no SQL string interpolation)",
+      "status": "failed",
+      "durationMs": 1,
+      "message": "Potential SQLi risk: save_test_result.php interpolates variables into SQL query",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-016",
+      "suite": "security-vuln",
+      "category": "OWASP-A07-Auth",
+      "title": "admin_login.php does not allow plaintext password fallback",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[CRITICAL] admin_login.php does not allow plaintext password fallback (CWE-256)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-017",
+      "suite": "security-vuln",
+      "category": "OWASP-A09-Logging",
+      "title": "admin_login.php does not log password hashes/previews via error_log",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Passed static check",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-018",
+      "suite": "security-vuln",
+      "category": "OWASP-A02-Crypto",
+      "title": "config.php does not hardcode empty root DB password",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[HIGH] config.php does not hardcode empty root DB password (CWE-798)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-019",
+      "suite": "security-vuln",
+      "category": "OWASP-A01-BAC",
+      "title": "admin_get_users.php enforces admin authentication check",
+      "status": "failed",
+      "durationMs": 1,
+      "message": "[CRITICAL] admin_get_users.php enforces admin authentication check (CWE-306)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-020",
+      "suite": "security-vuln",
+      "category": "OWASP-A01-BAC",
+      "title": "admin_get_bookings.php enforces admin authentication check",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[CRITICAL] admin_get_bookings.php enforces admin authentication check (CWE-306)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-021",
+      "suite": "security-vuln",
+      "category": "OWASP-A01-IDOR",
+      "title": "get_profile.php verifies caller owns requested user_id/email",
+      "status": "failed",
+      "durationMs": 1,
+      "message": "[HIGH] get_profile.php verifies caller owns requested user_id/email (CWE-639)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-022",
+      "suite": "security-vuln",
+      "category": "OWASP-A01-IDOR",
+      "title": "update_profile.php verifies caller authentication before updating",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[CRITICAL] update_profile.php verifies caller authentication before updating (CWE-639)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-023",
+      "suite": "security-vuln",
+      "category": "OWASP-A01-IDOR",
+      "title": "cancel_booking.php verifies caller session ownership",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[HIGH] cancel_booking.php verifies caller session ownership (CWE-639)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-024",
+      "suite": "security-vuln",
+      "category": "OWASP-A07-Auth",
+      "title": "forgot_password.php requires verification token/OTP before reset",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Passed static check",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-025",
+      "suite": "security-vuln",
+      "category": "OWASP-A07-Auth",
+      "title": "admin_reset_password.php requires verification token/OTP before reset",
+      "status": "passed",
+      "durationMs": 1,
+      "message": "Passed static check",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-026",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "login.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "Wildcard CORS (*) detected in login.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-027",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "signup.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "Wildcard CORS (*) detected in signup.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-028",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "admin_login.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "Wildcard CORS (*) detected in admin_login.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-029",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "book_slot.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 1,
+      "message": "Wildcard CORS (*) detected in book_slot.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-030",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "cancel_booking.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "Wildcard CORS (*) detected in cancel_booking.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-031",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "get_tests.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "Wildcard CORS (*) detected in get_tests.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-032",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "get_profile.php does not use permissive wildcard CORS (*)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "No wildcard CORS header",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-033",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "predict_result.php does not use permissive wildcard CORS (*)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "No wildcard CORS header",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-034",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "save_test_result.php does not use permissive wildcard CORS (*)",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "Wildcard CORS (*) detected in save_test_result.php",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-035",
+      "suite": "security-vuln",
+      "category": "OWASP-A05-CORS",
+      "title": "update_profile.php does not use permissive wildcard CORS (*)",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "No wildcard CORS header",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-036",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No dangerouslySetInnerHTML in React web-app",
+      "status": "passed",
+      "durationMs": 31,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-037",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No eval() calls in React web-app",
+      "status": "passed",
+      "durationMs": 24,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-038",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No new Function() dynamic execution in React web-app",
+      "status": "passed",
+      "durationMs": 18,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-039",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No document.write() XSS sinks in React web-app",
+      "status": "passed",
+      "durationMs": 15,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-040",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No direct innerHTML assignments in React web-app",
+      "status": "passed",
+      "durationMs": 19,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-041",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No hardcoded AWS access keys in React web-app",
+      "status": "passed",
+      "durationMs": 17,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-042",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No hardcoded private keys in React web-app",
+      "status": "passed",
+      "durationMs": 18,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-043",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No hardcoded Google API keys in React web-app",
+      "status": "passed",
+      "durationMs": 17,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-044",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No plaintext http:// production secrets in web-app/src",
+      "status": "passed",
+      "durationMs": 20,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-045",
+      "suite": "security-vuln",
+      "category": "Frontend-Security",
+      "title": "No target=\"_blank\" without rel=\"noreferrer/noopener\"",
+      "status": "passed",
+      "durationMs": 19,
+      "message": "Scanned 42 web-app files cleanly",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-046",
+      "suite": "security-vuln",
+      "category": "Android-Security",
+      "title": "AndroidManifest disables cleartext HTTP traffic",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[MEDIUM] AndroidManifest disables cleartext HTTP traffic (CWE-319)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-047",
+      "suite": "security-vuln",
+      "category": "Android-Security",
+      "title": "AndroidManifest disables allowBackup",
+      "status": "failed",
+      "durationMs": 0,
+      "message": "[LOW] AndroidManifest disables allowBackup (CWE-530)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-048",
+      "suite": "security-vuln",
+      "category": "Android-Security",
+      "title": "Only MainActivity is exported externally",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed Android security check",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-049",
+      "suite": "security-vuln",
+      "category": "Android-Security",
+      "title": "No debuggable=\"true\" forced in manifest",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed Android security check",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-050",
+      "suite": "security-vuln",
+      "category": "Android-Security",
+      "title": "No hardcoded secret keys in build.gradle.kts",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "Passed Android security check",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-051",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: login.php rejects SQLi tautology payload",
+      "status": "passed",
+      "durationMs": 20,
+      "message": "DAST probe passed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-052",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: admin_login.php rejects SQLi tautology payload",
+      "status": "passed",
+      "durationMs": 10,
+      "message": "DAST probe passed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-053",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: signup.php rejects XSS payload without reflection",
+      "status": "passed",
+      "durationMs": 205,
+      "message": "DAST probe passed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-054",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: get_profile.php rejects path traversal",
+      "status": "passed",
+      "durationMs": 30,
+      "message": "DAST probe passed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-055",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: X-Content-Type-Options: nosniff header present",
+      "status": "failed",
+      "durationMs": 17,
+      "message": "DAST check failed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-056",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: X-Frame-Options header present on web app",
+      "status": "failed",
+      "durationMs": 5,
+      "message": "DAST check failed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-057",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: Content-Security-Policy header present on web app",
+      "status": "failed",
+      "durationMs": 4,
+      "message": "DAST check failed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-058",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: Oversized 100KB JSON body does not cause HTTP 500",
+      "status": "passed",
+      "durationMs": 58,
+      "message": "DAST probe passed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-059",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: Unsupported HTTP TRACE method rejected",
+      "status": "failed",
+      "durationMs": 1,
+      "message": "DAST check failed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-SEC-060",
+      "suite": "security-vuln",
+      "category": "DAST-Dynamic",
+      "title": "DAST: PHP backend config.php not directly exposing DB creds",
+      "status": "passed",
+      "durationMs": 7,
+      "message": "DAST probe passed (HTTP 200)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-001",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "get_tests.php [Smoke c=5] p95 latency <= 1500ms",
+      "status": "passed",
+      "durationMs": 1006,
+      "message": "RPS=366.17 p50=10.12ms p95=29.36ms p99=37.96ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-002",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "get_tests.php [Smoke c=5] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "368 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-003",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "get_tests.php [Normal c=10] p95 latency <= 2000ms",
+      "status": "passed",
+      "durationMs": 1233,
+      "message": "RPS=678.57 p50=12.53ms p95=27.33ms p99=39.64ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-004",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "get_tests.php [Normal c=10] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "836 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-005",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "get_tests.php [Peak c=25] p95 latency <= 3000ms",
+      "status": "passed",
+      "durationMs": 1531,
+      "message": "RPS=730.72 p50=32.34ms p95=51.96ms p99=69.69ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-006",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "get_tests.php [Peak c=25] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "1118 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-007",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "get_tests.php [Spike c=40] p95 latency <= 4000ms",
+      "status": "passed",
+      "durationMs": 1224,
+      "message": "RPS=892.89 p50=42.95ms p95=63.22ms p99=83.83ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-008",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "get_tests.php [Spike c=40] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "1092 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-009",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "get_questions.php [Smoke c=5] p95 latency <= 1500ms",
+      "status": "passed",
+      "durationMs": 1029,
+      "message": "RPS=328.47 p50=11.16ms p95=30.59ms p99=37.37ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-010",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "get_questions.php [Smoke c=5] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "338 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-011",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "get_questions.php [Normal c=10] p95 latency <= 2000ms",
+      "status": "passed",
+      "durationMs": 1225,
+      "message": "RPS=729.8 p50=11.35ms p95=28.26ms p99=34.1ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-012",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "get_questions.php [Normal c=10] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "894 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-013",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "get_questions.php [Peak c=25] p95 latency <= 3000ms",
+      "status": "passed",
+      "durationMs": 1519,
+      "message": "RPS=797.89 p50=29.8ms p95=49.67ms p99=61.39ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-014",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "get_questions.php [Peak c=25] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "1212 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-015",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "get_questions.php [Spike c=40] p95 latency <= 4000ms",
+      "status": "passed",
+      "durationMs": 1246,
+      "message": "RPS=761.64 p50=49.56ms p95=72.09ms p99=86.83ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-016",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "get_questions.php [Spike c=40] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "949 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-017",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "admin_get_bookings.php [Smoke c=5] p95 latency <= 1500ms",
+      "status": "passed",
+      "durationMs": 1021,
+      "message": "RPS=298.73 p50=12.58ms p95=32.18ms p99=38.09ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-018",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "admin_get_bookings.php [Smoke c=5] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "305 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-019",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "admin_get_bookings.php [Normal c=10] p95 latency <= 2000ms",
+      "status": "passed",
+      "durationMs": 1228,
+      "message": "RPS=562.7 p50=14.91ms p95=32.79ms p99=42.37ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-020",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "admin_get_bookings.php [Normal c=10] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "691 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-021",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "admin_get_bookings.php [Peak c=25] p95 latency <= 3000ms",
+      "status": "passed",
+      "durationMs": 1519,
+      "message": "RPS=608.29 p50=40.33ms p95=54.51ms p99=61.07ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-022",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "admin_get_bookings.php [Peak c=25] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "924 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-023",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "admin_get_bookings.php [Spike c=40] p95 latency <= 4000ms",
+      "status": "passed",
+      "durationMs": 1234,
+      "message": "RPS=552.31 p50=72.53ms p95=89.45ms p99=100.04ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-024",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "admin_get_bookings.php [Spike c=40] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "681 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-025",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "login.php (POST) [Smoke c=5] p95 latency <= 1500ms",
+      "status": "passed",
+      "durationMs": 1022,
+      "message": "RPS=310.18 p50=12.03ms p95=33.02ms p99=38.85ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-026",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "login.php (POST) [Smoke c=5] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "317 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-027",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "login.php (POST) [Normal c=10] p95 latency <= 2000ms",
+      "status": "passed",
+      "durationMs": 1210,
+      "message": "RPS=466.12 p50=18.65ms p95=35.71ms p99=46.83ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-028",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "login.php (POST) [Normal c=10] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "564 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-029",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "login.php (POST) [Peak c=25] p95 latency <= 3000ms",
+      "status": "passed",
+      "durationMs": 1519,
+      "message": "RPS=501.65 p50=48.8ms p95=65.23ms p99=72.78ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-030",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "login.php (POST) [Peak c=25] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "762 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-031",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "login.php (POST) [Spike c=40] p95 latency <= 4000ms",
+      "status": "passed",
+      "durationMs": 1225,
+      "message": "RPS=466.12 p50=84.53ms p95=111.18ms p99=154.35ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-032",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "login.php (POST) [Spike c=40] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "571 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-033",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "Web App Landing (/) [Smoke c=5] p95 latency <= 1500ms",
+      "status": "passed",
+      "durationMs": 1002,
+      "message": "RPS=1083.83 p50=4.04ms p95=9.84ms p99=14.88ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-034",
+      "suite": "load-perf",
+      "category": "Load-Smoke",
+      "title": "Web App Landing (/) [Smoke c=5] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "1086 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-035",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "Web App Landing (/) [Normal c=10] p95 latency <= 2000ms",
+      "status": "passed",
+      "durationMs": 1204,
+      "message": "RPS=1435.58 p50=5.48ms p95=14.69ms p99=18.86ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-036",
+      "suite": "load-perf",
+      "category": "Load-Normal",
+      "title": "Web App Landing (/) [Normal c=10] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "1727 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-037",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "Web App Landing (/) [Peak c=25] p95 latency <= 3000ms",
+      "status": "passed",
+      "durationMs": 1518,
+      "message": "RPS=1330.04 p50=17.28ms p95=33.96ms p99=38.21ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-038",
+      "suite": "load-perf",
+      "category": "Load-Peak",
+      "title": "Web App Landing (/) [Peak c=25] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "2019 reqs, 0 errors (0%)",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-039",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "Web App Landing (/) [Spike c=40] p95 latency <= 4000ms",
+      "status": "passed",
+      "durationMs": 1233,
+      "message": "RPS=1150.04 p50=34.28ms p95=54.15ms p99=60.62ms",
+      "screenshot": null
+    },
+    {
+      "id": "TC-LOAD-040",
+      "suite": "load-perf",
+      "category": "Load-Spike",
+      "title": "Web App Landing (/) [Spike c=40] error rate < 5%",
+      "status": "passed",
+      "durationMs": 0,
+      "message": "1418 reqs, 0 errors (0%)",
+      "screenshot": null
+    }
+  ]
+}

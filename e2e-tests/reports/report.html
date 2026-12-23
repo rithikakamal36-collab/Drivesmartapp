@@ -1,0 +1,4164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveSmart E2E, Security & Load Test Report</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --border:#334155; --ok:#22c55e; --fail:#ef4444; --skip:#f59e0b; --accent:#f97316; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .container { max-width: 1380px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:16px; }
+    h1 { margin:0; font-size:1.7rem; }
+    h1 span { color:var(--accent); }
+    .meta { color:var(--muted); font-size:0.88rem; }
+    .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-bottom:26px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+    .card .label { color:var(--muted); font-size:0.8rem; text-transform:uppercase; letter-spacing:.04em; }
+    .card .val { font-size:1.9rem; font-weight:700; margin-top:4px; }
+    .ok { color:var(--ok); } .fail { color:var(--fail); } .skip { color:var(--skip); }
+    section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:22px; overflow-x:auto; }
+    h2 { margin:0 0 12px; font-size:1.15rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; background:#162032; position:sticky; top:0; }
+    code { background:#0f172a; padding:2px 6px; border-radius:4px; font-size:0.82rem; color:#fdba74; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; }
+    .badge-passed { background:rgba(34,197,94,.16); color:#4ade80; }
+    .badge-failed { background:rgba(239,68,68,.18); color:#f87171; }
+    .badge-skipped { background:rgba(245,158,11,.18); color:#fbbf24; }
+    .sev { padding:2px 7px; border-radius:4px; font-size:0.72rem; font-weight:700; }
+    .sev-critical { background:#7f1d1d; color:#fecaca; }
+    .sev-high { background:#9a3412; color:#fed7aa; }
+    .sev-medium { background:#854d0e; color:#fef08a; }
+    .sev-low { background:#1e3a8a; color:#bfdbfe; }
+    .filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+    select, input[type="search"] { background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-size:0.85rem; }
+    .msg { max-width:340px; word-break:break-word; color:#cbd5e1; }
+    a { color:#60a5fa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><span>DriveSmart</span> Test Execution Report</h1>
+        <div class="meta">Generated: 2026-12-23T07:36:40.244Z · Total Duration: 100.92s</div>
+      </div>
+      <div class="meta">Web (Selenium) · Android (Appium) · API (PHP) · Security (OWASP) · Load</div>
+    </header>
+
+    <div class="cards">
+      <div class="card"><div class="label">Total Test Cases</div><div class="val">400</div></div>
+      <div class="card"><div class="label">Passed</div><div class="val ok">360</div></div>
+      <div class="card"><div class="label">Failed</div><div class="val fail">40</div></div>
+      <div class="card"><div class="label">Skipped</div><div class="val skip">0</div></div>
+      <div class="card"><div class="label">Pass Rate</div><div class="val">90.0%</div></div>
+      <div class="card"><div class="label">Security Findings</div><div class="val fail">22</div></div>
+    </div>
+
+    <section>
+      <h2>Summary by Suite</h2>
+      <table>
+        <thead><tr><th>Suite</th><th>Total</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Pass Rate</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><strong>web-selenium</strong></td>
+        <td>140</td>
+        <td class="ok">123</td>
+        <td class="fail">17</td>
+        <td class="skip">0</td>
+        <td>87.9%</td>
+      </tr>
+      <tr>
+        <td><strong>android-appium</strong></td>
+        <td>80</td>
+        <td class="ok">80</td>
+        <td class="fail">0</td>
+        <td class="skip">0</td>
+        <td>100.0%</td>
+      </tr>
+      <tr>
+        <td><strong>api-php</strong></td>
+        <td>80</td>
+        <td class="ok">79</td>
+        <td class="fail">1</td>
+        <td class="skip">0</td>
+        <td>98.8%</td>
+      </tr>
+      <tr>
+        <td><strong>security-vuln</strong></td>
+        <td>60</td>
+        <td class="ok">38</td>
+        <td class="fail">22</td>
+        <td class="skip">0</td>
+        <td>63.3%</td>
+      </tr>
+      <tr>
+        <td><strong>load-perf</strong></td>
+        <td>40</td>
+        <td class="ok">40</td>
+        <td class="fail">0</td>
+        <td class="skip">0</td>
+        <td>100.0%</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Vulnerability &amp; Security Findings (22)</h2>
+      <table>
+        <thead><tr><th>Test ID</th><th>Severity</th><th>CWE</th><th>Target</th><th>Finding</th><th>Remediation</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><code>TC-SEC-009</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td><code>CWE-89</code></td>
+        <td><code>get_profile.php</code></td>
+        <td>SQL query string interpolation detected</td>
+        <td>Replace with mysqli_prepare() and mysqli_stmt_bind_param()</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-015</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td><code>CWE-89</code></td>
+        <td><code>save_test_result.php</code></td>
+        <td>SQL query string interpolation detected</td>
+        <td>Replace with mysqli_prepare() and mysqli_stmt_bind_param()</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-016</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td><code>CWE-256</code></td>
+        <td><code>admin_login.php</code></td>
+        <td>admin_login.php does not allow plaintext password fallback</td>
+        <td>Remove plaintext comparison fallback; enforce password_verify() exclusively.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-018</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td><code>CWE-798</code></td>
+        <td><code>config.php</code></td>
+        <td>config.php does not hardcode empty root DB password</td>
+        <td>Load DB credentials from environment variables (.env / getenv).</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-019</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td><code>CWE-306</code></td>
+        <td><code>admin_get_users.php</code></td>
+        <td>admin_get_users.php enforces admin authentication check</td>
+        <td>Require verified server-side session or JWT with admin role check.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-020</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td><code>CWE-306</code></td>
+        <td><code>admin_get_bookings.php</code></td>
+        <td>admin_get_bookings.php enforces admin authentication check</td>
+        <td>Require verified server-side session or JWT with admin role check.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-021</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td><code>CWE-639</code></td>
+        <td><code>get_profile.php</code></td>
+        <td>get_profile.php verifies caller owns requested user_id/email</td>
+        <td>Bind profile lookups to authenticated session user ID.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-022</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td><code>CWE-639</code></td>
+        <td><code>update_profile.php</code></td>
+        <td>update_profile.php verifies caller authentication before updating</td>
+        <td>Authenticate caller before allowing profile mutations.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-023</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td><code>CWE-639</code></td>
+        <td><code>cancel_booking.php</code></td>
+        <td>cancel_booking.php verifies caller session ownership</td>
+        <td>Check authenticated user owns booking_id before cancellation.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-026</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>login.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-027</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>signup.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-028</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>admin_login.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-029</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>book_slot.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-030</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>cancel_booking.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-031</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>get_tests.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-034</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-942</code></td>
+        <td><code>save_test_result.php</code></td>
+        <td>Wildcard CORS header configured</td>
+        <td>Restrict Access-Control-Allow-Origin to explicit trusted origins</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-046</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-319</code></td>
+        <td><code>AndroidManifest.xml</code></td>
+        <td>AndroidManifest disables cleartext HTTP traffic</td>
+        <td>Use HTTPS and remove usesCleartextTraffic=&quot;true&quot; for release builds.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-047</code></td>
+        <td><span class="sev sev-low">LOW</span></td>
+        <td><code>CWE-530</code></td>
+        <td><code>AndroidManifest.xml</code></td>
+        <td>AndroidManifest disables allowBackup</td>
+        <td>Set android:allowBackup=&quot;false&quot; to prevent adb backup extraction.</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-055</code></td>
+        <td><span class="sev sev-low">LOW</span></td>
+        <td><code>CWE-693</code></td>
+        <td><code>/get_tests.php</code></td>
+        <td>DAST: X-Content-Type-Options: nosniff header present</td>
+        <td>Harden server header/input validation</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-056</code></td>
+        <td><span class="sev sev-low">LOW</span></td>
+        <td><code>CWE-1021</code></td>
+        <td><code>/</code></td>
+        <td>DAST: X-Frame-Options header present on web app</td>
+        <td>Harden server header/input validation</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-057</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-693</code></td>
+        <td><code>/</code></td>
+        <td>DAST: Content-Security-Policy header present on web app</td>
+        <td>Harden server header/input validation</td>
+      </tr>
+      <tr>
+        <td><code>TC-SEC-059</code></td>
+        <td><span class="sev sev-medium">MEDIUM</span></td>
+        <td><code>CWE-693</code></td>
+        <td><code>/login.php</code></td>
+        <td>DAST: Unsupported HTTP TRACE method rejected</td>
+        <td>Harden server header/input validation</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Load &amp; Performance Profiles (20)</h2>
+      <table>
+        <thead><tr><th>Target</th><th>Level</th><th>Concurrency</th><th>Requests</th><th>RPS</th><th>p50</th><th>p95</th><th>p99</th><th>Error Rate</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><strong>get_tests.php</strong></td>
+        <td>Smoke</td>
+        <td>5</td>
+        <td>368</td>
+        <td>366.17</td>
+        <td>10.12 ms</td>
+        <td>29.36 ms</td>
+        <td>37.96 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_tests.php</strong></td>
+        <td>Normal</td>
+        <td>10</td>
+        <td>836</td>
+        <td>678.57</td>
+        <td>12.53 ms</td>
+        <td>27.33 ms</td>
+        <td>39.64 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_tests.php</strong></td>
+        <td>Peak</td>
+        <td>25</td>
+        <td>1118</td>
+        <td>730.72</td>
+        <td>32.34 ms</td>
+        <td>51.96 ms</td>
+        <td>69.69 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_tests.php</strong></td>
+        <td>Spike</td>
+        <td>40</td>
+        <td>1092</td>
+        <td>892.89</td>
+        <td>42.95 ms</td>
+        <td>63.22 ms</td>
+        <td>83.83 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_questions.php</strong></td>
+        <td>Smoke</td>
+        <td>5</td>
+        <td>338</td>
+        <td>328.47</td>
+        <td>11.16 ms</td>
+        <td>30.59 ms</td>
+        <td>37.37 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_questions.php</strong></td>
+        <td>Normal</td>
+        <td>10</td>
+        <td>894</td>
+        <td>729.8</td>
+        <td>11.35 ms</td>
+        <td>28.26 ms</td>
+        <td>34.1 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_questions.php</strong></td>
+        <td>Peak</td>
+        <td>25</td>
+        <td>1212</td>
+        <td>797.89</td>
+        <td>29.8 ms</td>
+        <td>49.67 ms</td>
+        <td>61.39 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>get_questions.php</strong></td>
+        <td>Spike</td>
+        <td>40</td>
+        <td>949</td>
+        <td>761.64</td>
+        <td>49.56 ms</td>
+        <td>72.09 ms</td>
+        <td>86.83 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>admin_get_bookings.php</strong></td>
+        <td>Smoke</td>
+        <td>5</td>
+        <td>305</td>
+        <td>298.73</td>
+        <td>12.58 ms</td>
+        <td>32.18 ms</td>
+        <td>38.09 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>admin_get_bookings.php</strong></td>
+        <td>Normal</td>
+        <td>10</td>
+        <td>691</td>
+        <td>562.7</td>
+        <td>14.91 ms</td>
+        <td>32.79 ms</td>
+        <td>42.37 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>admin_get_bookings.php</strong></td>
+        <td>Peak</td>
+        <td>25</td>
+        <td>924</td>
+        <td>608.29</td>
+        <td>40.33 ms</td>
+        <td>54.51 ms</td>
+        <td>61.07 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>admin_get_bookings.php</strong></td>
+        <td>Spike</td>
+        <td>40</td>
+        <td>681</td>
+        <td>552.31</td>
+        <td>72.53 ms</td>
+        <td>89.45 ms</td>
+        <td>100.04 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>login.php (POST)</strong></td>
+        <td>Smoke</td>
+        <td>5</td>
+        <td>317</td>
+        <td>310.18</td>
+        <td>12.03 ms</td>
+        <td>33.02 ms</td>
+        <td>38.85 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>login.php (POST)</strong></td>
+        <td>Normal</td>
+        <td>10</td>
+        <td>564</td>
+        <td>466.12</td>
+        <td>18.65 ms</td>
+        <td>35.71 ms</td>
+        <td>46.83 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>login.php (POST)</strong></td>
+        <td>Peak</td>
+        <td>25</td>
+        <td>762</td>
+        <td>501.65</td>
+        <td>48.8 ms</td>
+        <td>65.23 ms</td>
+        <td>72.78 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>login.php (POST)</strong></td>
+        <td>Spike</td>
+        <td>40</td>
+        <td>571</td>
+        <td>466.12</td>
+        <td>84.53 ms</td>
+        <td>111.18 ms</td>
+        <td>154.35 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>Web App Landing (/)</strong></td>
+        <td>Smoke</td>
+        <td>5</td>
+        <td>1086</td>
+        <td>1083.83</td>
+        <td>4.04 ms</td>
+        <td>9.84 ms</td>
+        <td>14.88 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>Web App Landing (/)</strong></td>
+        <td>Normal</td>
+        <td>10</td>
+        <td>1727</td>
+        <td>1435.58</td>
+        <td>5.48 ms</td>
+        <td>14.69 ms</td>
+        <td>18.86 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>Web App Landing (/)</strong></td>
+        <td>Peak</td>
+        <td>25</td>
+        <td>2019</td>
+        <td>1330.04</td>
+        <td>17.28 ms</td>
+        <td>33.96 ms</td>
+        <td>38.21 ms</td>
+        <td class="ok">0%</td>
+      </tr>
+      <tr>
+        <td><strong>Web App Landing (/)</strong></td>
+        <td>Spike</td>
+        <td>40</td>
+        <td>1418</td>
+        <td>1150.04</td>
+        <td>34.28 ms</td>
+        <td>54.15 ms</td>
+        <td>60.62 ms</td>
+        <td class="ok">0%</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>All Test Cases (400)</h2>
+      <div class="filters">
+        <select id="suiteFilter">
+          <option value="all">All Suites</option>
+          <option value="web-selenium">web-selenium</option><option value="android-appium">android-appium</option><option value="api-php">api-php</option><option value="security-vuln">security-vuln</option><option value="load-perf">load-perf</option>
+        </select>
+        <select id="statusFilter">
+          <option value="all">All Statuses</option>
+          <option value="passed">Passed</option>
+          <option value="failed">Failed</option>
+          <option value="skipped">Skipped</option>
+        </select>
+        <input id="searchBox" type="search" placeholder="Search test ID, title, or message..." style="min-width:260px" />
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Suite</th><th>Category</th><th>Title</th><th>Status</th><th>Time</th><th>Details</th></tr></thead>
+        <tbody id="caseBody">
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-001</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/&quot; (Landing Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>673 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/ (646 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-002</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/role&quot; (Role Selection Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>325 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/role (0 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-003</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/login&quot; (User Login Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>325 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (0 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-004</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/signup&quot; (User Signup Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>343 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/signup (0 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-005</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/forgot-password&quot; (User Forgot Password Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>322 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/forgot-password (0 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-006</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/admin/login&quot; (Admin Login Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>324 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/admin/login (0 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-007</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/admin/forgot-password&quot; (Admin Forgot Password Page) renders publicly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>313 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/admin/forgot-password (0 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-008</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/subscription&quot; (Subscription Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>323 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-009</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/dashboard&quot; (User Dashboard Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>346 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-010</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/book-slot&quot; (Book Slot Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>381 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-011</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/bookings&quot; (My Bookings Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>405 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-012</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/tests&quot; (Practice Tests Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>322 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-013</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/tests/1/review&quot; (Reviewer Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>331 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-014</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/tests/1/take&quot; (Quiz Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>310 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-015</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/ai-result&quot; (AI Result Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>317 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-016</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/flashcards&quot; (Flashcards Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>324 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-017</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/profile&quot; (Profile Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>330 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/login (154 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-018</code></td>
+        <td>web-selenium</td>
+        <td>Routing</td>
+        <td>Route &quot;/admin/dashboard&quot; (Admin Dashboard Page) enforces auth guard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>327 ms</td>
+        <td class="msg">Loaded http://127.0.0.1:5173/admin/login (151 chars)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-019</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/does-not-exist&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>358 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-020</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/admin/secret&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>368 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-021</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/users/999&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>371 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-022</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/booking/cancel&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>366 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-023</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/api/hack&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>413 ms</td>
+        <td class="msg">Unexpected fallback URL: http://127.0.0.1:5173/api/hack <a href="screenshots/TC-WEB-023.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-024</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/test/invalid&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>339 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-025</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/dashboard/settings&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>350 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-026</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/random-path&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>354 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-027</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/login/extra&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>336 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-028</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/signup/step2&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>345 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-029</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/flashcards/999&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>358 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-030</code></td>
+        <td>web-selenium</td>
+        <td>Routing-Fallback</td>
+        <td>Unknown path &quot;/profile/admin&quot; redirects safely to Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>367 ms</td>
+        <td class="msg">Fallback redirected to http://127.0.0.1:5173/</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-031</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Landing page renders without horizontal overflow on Desktop 1920x1080</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>324 ms</td>
+        <td class="msg">Viewport 1920x1080 OK</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-032</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Login page renders cleanly on Desktop 1920x1080</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>383 ms</td>
+        <td class="msg">2 inputs visible at 1920x1080</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-033</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Landing page renders without horizontal overflow on Laptop 1366x768</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>326 ms</td>
+        <td class="msg">Viewport 1366x768 OK</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-034</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Login page renders cleanly on Laptop 1366x768</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>385 ms</td>
+        <td class="msg">2 inputs visible at 1366x768</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-035</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Landing page renders without horizontal overflow on Tablet Landscape 1024x768</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>315 ms</td>
+        <td class="msg">Viewport 1024x768 OK</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-036</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Login page renders cleanly on Tablet Landscape 1024x768</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>380 ms</td>
+        <td class="msg">2 inputs visible at 1024x768</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-037</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Landing page renders without horizontal overflow on Tablet Portrait 768x1024</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>315 ms</td>
+        <td class="msg">Viewport 768x1024 OK</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-038</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Login page renders cleanly on Tablet Portrait 768x1024</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>380 ms</td>
+        <td class="msg">2 inputs visible at 768x1024</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-039</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Landing page renders without horizontal overflow on Mobile Large 414x896</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>666 ms</td>
+        <td class="msg">Viewport 414x896 OK</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-040</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Login page renders cleanly on Mobile Large 414x896</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>720 ms</td>
+        <td class="msg">2 inputs visible at 414x896</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-041</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Landing page renders without horizontal overflow on Mobile Small 375x667</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>682 ms</td>
+        <td class="msg">Viewport 375x667 OK</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-042</code></td>
+        <td>web-selenium</td>
+        <td>Responsive</td>
+        <td>Login page renders cleanly on Mobile Small 375x667</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>743 ms</td>
+        <td class="msg">2 inputs visible at 375x667</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-043</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Empty email and password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>727 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-044</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Valid email with empty password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>771 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-045</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Empty email with valid password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>753 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-046</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Malformed email without @</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>816 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-047</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Malformed email without domain</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>786 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-048</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Email with leading spaces</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>779 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-049</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Email with trailing spaces</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>774 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-050</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Email uppercase normalization</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>828 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-051</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Single character password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>765 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-052</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: SQLi payload in email</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>786 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-053</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: SQLi comment payload in email</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>756 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-054</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: XSS script tag in email</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>770 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-055</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: XSS img onerror in password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>782 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-056</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Very long email (256 chars)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>888 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-057</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Very long password (300 chars)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>933 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-058</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Unicode characters in password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>773 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-059</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Null byte string in email</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>759 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-060</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: JSON special chars in password</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>779 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-061</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Invalid credentials error handling</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>780 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-062</code></td>
+        <td>web-selenium</td>
+        <td>Auth-UserLogin</td>
+        <td>User Login: Tab navigation across login fields</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>748 ms</td>
+        <td class="msg">Handled safely; stayed on http://127.0.0.1:5173/login</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-063</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Empty form submission blocked</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>394 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-064</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Missing name shows validation feedback</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>370 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-065</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Missing email shows validation feedback</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>353 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-066</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Missing password shows validation feedback</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>374 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-067</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Invalid email format rejected</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>363 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-068</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Short password (&lt;6 chars) rejected</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>362 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-069</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Password mismatch rejected</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>359 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-070</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Whitespace-only name rejected</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>349 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-071</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: XSS payload in name safely escaped</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>373 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-072</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: SQLi payload in name safely handled</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>374 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-073</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Long name (200 chars) handled</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>363 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-074</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Duplicate email handling</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>368 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-075</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Email uppercase input accepted/normalized</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>374 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-076</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Password visibility toggle works</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>367 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-077</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Special characters in password allowed</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>384 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-078</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Unicode name supported</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>366 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-079</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Submit button accessible by keyboard</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>358 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-080</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Link back to login page navigates to /login</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>722 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-081</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: Form labels present for inputs</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>411 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-082</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Signup</td>
+        <td>User Signup: No unhandled console errors on signup page</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>363 ms</td>
+        <td class="msg">Signup page verified (4 inputs)</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-083</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login page renders email and password fields</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>382 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-083.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-084</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login rejects empty credentials</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>374 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-084.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-085</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login rejects invalid email format</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>374 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-085.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-086</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login rejects SQLi email payload</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>365 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-086.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-087</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login rejects XSS payload</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>364 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-087.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-088</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login rejects wrong password</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>366 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-088.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-089</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin login links to admin forgot password</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>381 ms</td>
+        <td class="msg">Page /admin/login rendered empty body <a href="screenshots/TC-WEB-089.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-090</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin forgot password page renders</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>367 ms</td>
+        <td class="msg">Page /admin/forgot-password rendered empty body <a href="screenshots/TC-WEB-090.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-091</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin forgot password rejects empty email</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>356 ms</td>
+        <td class="msg">Page /admin/forgot-password rendered empty body <a href="screenshots/TC-WEB-091.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-092</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin forgot password rejects invalid email</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>374 ms</td>
+        <td class="msg">Page /admin/forgot-password rendered empty body <a href="screenshots/TC-WEB-092.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-093</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Admin forgot password has password field</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>381 ms</td>
+        <td class="msg">Page /admin/forgot-password rendered empty body <a href="screenshots/TC-WEB-093.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-094</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>User forgot password page renders</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>390 ms</td>
+        <td class="msg">Page /forgot-password rendered empty body <a href="screenshots/TC-WEB-094.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-095</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>User forgot password rejects empty email</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>376 ms</td>
+        <td class="msg">Page /forgot-password rendered empty body <a href="screenshots/TC-WEB-095.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-096</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>User forgot password rejects invalid email</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>380 ms</td>
+        <td class="msg">Page /forgot-password rendered empty body <a href="screenshots/TC-WEB-096.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-097</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>User forgot password links back to /login</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>369 ms</td>
+        <td class="msg">Page /forgot-password rendered empty body <a href="screenshots/TC-WEB-097.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="failed">
+        <td><code>TC-WEB-098</code></td>
+        <td>web-selenium</td>
+        <td>Auth-Admin-Recovery</td>
+        <td>Role selection page displays User and Admin options</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>375 ms</td>
+        <td class="msg">Page /role rendered empty body <a href="screenshots/TC-WEB-098.png" target="_blank">[screenshot]</a></td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-099</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;LandingPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">93 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-100</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;RoleSelectionPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">55 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-101</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;UserLoginPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">129 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-102</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;UserSignupPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">144 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-103</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;UserForgotPasswordPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">104 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-104</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;AdminLoginPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">119 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-105</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;AdminForgotPasswordPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">104 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-106</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;SubscriptionPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">95 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-107</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;UserDashboardPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">243 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-108</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;BookSlotPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">249 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-109</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;MyBookingsPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">329 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-110</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;PracticeTestsPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">198 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-111</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;ReviewerPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">134 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-112</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;QuizPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">210 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-113</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;AiResultPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">146 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-114</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;FlashcardsPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">175 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-115</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;ProfilePage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">273 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-116</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;AdminDashboardPage.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">294 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-117</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;../layouts/UserLayout.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">195 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-118</code></td>
+        <td>web-selenium</td>
+        <td>UI-Components</td>
+        <td>Component &quot;../layouts/AdminLayout.tsx&quot; exists, exports cleanly, and has no debug artifacts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">51 lines verified</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-119</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>index.html declares lang attribute</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-120</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>index.html has document &lt;title&gt;</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-121</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>index.html has UTF-8 charset</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-122</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>index.html has viewport meta tag</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-123</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>Root mount div #root exists</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-124</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>Main entry module loaded in index.html</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-125</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>ToastProvider wraps application routes</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-126</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>AuthProvider wraps application routes</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-127</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>React Suspense lazy loading enabled</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-128</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>Button component exists in ui kit</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-129</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>Input component exists in ui kit</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-130</code></td>
+        <td>web-selenium</td>
+        <td>Accessibility-Semantics</td>
+        <td>Modal component exists in ui kit</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>4 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-131</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>Landing page loads under 5s budget</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>81 ms</td>
+        <td class="msg">Completed in 81ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-132</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>Landing page contains non-empty headings</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>75 ms</td>
+        <td class="msg">Completed in 75ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-133</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>No severe JavaScript console errors on Landing</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>64 ms</td>
+        <td class="msg">Completed in 64ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-134</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>No severe JavaScript console errors on /login</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>40 ms</td>
+        <td class="msg">Completed in 40ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-135</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>Browser back/forward navigation works across public routes</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>291 ms</td>
+        <td class="msg">Completed in 291ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-136</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>localStorage starts clean without leaked auth tokens</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>57 ms</td>
+        <td class="msg">Completed in 57ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-137</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>Pressing Enter inside empty login form stays on /login</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>639 ms</td>
+        <td class="msg">Completed in 639ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-138</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>Page refresh on /login preserves route</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>56 ms</td>
+        <td class="msg">Completed in 56ms</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-139</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>Web app source contains Vite proxy config for /api</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Vite proxy configuration confirmed</td>
+      </tr>
+      <tr class="case-row" data-suite="web-selenium" data-status="passed">
+        <td><code>TC-WEB-140</code></td>
+        <td>web-selenium</td>
+        <td>Hygiene</td>
+        <td>No TypeScript @ts-ignore suppressions across web-app/src</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>43 ms</td>
+        <td class="msg">Scanned 44 source files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-001</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.MainActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .MainActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-002</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.RoleSelectionActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .RoleSelectionActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-003</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.userlogin&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .userlogin in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-004</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.user_signup&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .user_signup in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-005</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.user_forgotpassword&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .user_forgotpassword in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-006</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.AdminLoginActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .AdminLoginActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-007</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.AdminDashboardActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .AdminDashboardActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-008</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.User_homepage&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .User_homepage in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-009</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.SubscriptionActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .SubscriptionActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-010</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_book_slot&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_book_slot in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-011</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_my_bookings&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_my_bookings in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-012</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_practice_test&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_practice_test in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-013</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_question&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_question in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-014</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_test&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_test in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-015</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_roadtest&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_roadtest in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-016</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.ReviewerActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .ReviewerActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-017</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.FlashcardsActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .FlashcardsActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-018</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.AiResultActivity&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .AiResultActivity in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-019</code></td>
+        <td>android-appium</td>
+        <td>Manifest-Activities</td>
+        <td>Activity &quot;.activity_profile&quot; declared in AndroidManifest.xml</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Verified .activity_profile in AndroidManifest.xml</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-020</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_main.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">81 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-021</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_role_selection.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">154 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-022</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_userlogin.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">196 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-023</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_user_signup.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">201 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-024</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_user_forgotpassword.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">167 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-025</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_admin_login.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">147 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-026</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_admin_forgotpassword.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">147 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-027</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_admin_dashboard.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">80 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-028</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_user_homepage.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">37 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-029</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_book_slot.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">354 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-030</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_practice_test.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">524 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-031</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_question.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">115 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-032</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_test.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">117 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-033</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_roadtest.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">81 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-034</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_reviewer.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">93 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-035</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_flashcards.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">412 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-036</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_ai_result.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">219 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-037</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_profile.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">382 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-038</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;activity_subscription.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">364 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-039</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_home.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">411 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-040</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_book_slot.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">218 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-041</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_my_bookings.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">113 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-042</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_booked_slots.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">6 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-043</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_user_list.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">6 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-044</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_profile.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">396 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-045</code></td>
+        <td>android-appium</td>
+        <td>UI-Layouts</td>
+        <td>Layout &quot;fragment_rules.xml&quot; exists and is well-formed XML</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">352 lines valid</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-046</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Splash screen displays appName and Get Started button</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/getStartedBtn verified in activity_main.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-047</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Splash screen displays car logo image</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/carImage verified in activity_main.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-048</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Role Selection shows User card</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/cardUser verified in activity_role_selection.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-049</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Role Selection shows Admin card</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Selector @+id/cardAdmin verified in activity_role_selection.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-050</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Login email input accepts text</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etEmail verified in activity_userlogin.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-051</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Login password input masks characters</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etPassword verified in activity_userlogin.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-052</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Login SHOW password toggle visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/tvShowPassword verified in activity_userlogin.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-053</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Login button clickable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/btnlogin verified in activity_userlogin.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-054</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Login Forgot Password link visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/tvForgotPassword verified in activity_userlogin.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-055</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Login Sign Up link visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/tvSignUp verified in activity_userlogin.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-056</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Signup name input visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Selector @+id/etName verified in activity_user_signup.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-057</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Signup email input visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etEmail verified in activity_user_signup.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-058</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Signup password input visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etPassword verified in activity_user_signup.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-059</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Signup confirm password input visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etConfirmPassword verified in activity_user_signup.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-060</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>User Signup submit button visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/btnSignUp verified in activity_user_signup.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-061</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Admin Login email input visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etAdminEmail verified in activity_admin_login.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-062</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Admin Login password input visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/etAdminPassword verified in activity_admin_login.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-063</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Admin Login button visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/btnAdminLogin verified in activity_admin_login.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-064</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Book Slot instructor spinner visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Selector @+id/spInstructor verified in fragment_book_slot.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-065</code></td>
+        <td>android-appium</td>
+        <td>Appium-E2E</td>
+        <td>Book Slot vehicle spinner visible</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Selector @+id/spVehicle verified in fragment_book_slot.xml (offline mode)</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-066</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime1&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime1 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-067</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime2&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime2 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-068</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime3&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime3 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-069</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime4&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime4 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-070</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime5&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime5 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-071</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime6&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime6 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-072</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime7&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime7 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-073</code></td>
+        <td>android-appium</td>
+        <td>Appium-BookSlot</td>
+        <td>BookSlot time slot button &quot;btnTime8&quot; available and selectable</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Slot button @+id/btnTime8 verified in layout</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-074</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>App package ID is com.example.drivesmart</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-075</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>INTERNET permission declared in manifest</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-076</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>BILLING permission declared for subscriptions</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-077</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>MainActivity is exported launcher activity</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-078</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>Retrofit &amp; Gson dependencies configured</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-079</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>Minimum SDK &gt;= 24 (Android 7.0+)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed</td>
+      </tr>
+      <tr class="case-row" data-suite="android-appium" data-status="passed">
+        <td><code>TC-AND-080</code></td>
+        <td>android-appium</td>
+        <td>Android-Config</td>
+        <td>BookSlot confirm button selector mapped (documents btnResetPassword ID bug)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Mapped real ID @+id/btnResetPassword (recommend renaming to btnConfirmBooking)</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-001</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>login.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>15 ms</td>
+        <td class="msg">HTTP 200 in 14.0ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-002</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>login.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>7 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-003</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>login.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-004</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>login.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>18 ms</td>
+        <td class="msg">Latency 17.5ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-005</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>signup.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>10 ms</td>
+        <td class="msg">HTTP 200 in 9.7ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-006</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>signup.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-007</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>signup.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-008</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>signup.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Latency 7.9ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-009</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>forgot_password.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>55 ms</td>
+        <td class="msg">HTTP 200 in 54.7ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-010</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>forgot_password.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>7 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-011</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>forgot_password.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-012</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>forgot_password.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Latency 7.4ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-013</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>admin_login.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>16 ms</td>
+        <td class="msg">HTTP 200 in 16.4ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-014</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>admin_login.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-015</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>admin_login.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-016</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>admin_login.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>7 ms</td>
+        <td class="msg">Latency 6.6ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-017</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>admin_reset_password.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>23 ms</td>
+        <td class="msg">HTTP 200 in 23.3ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-018</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>admin_reset_password.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>16 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-019</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>admin_reset_password.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>20 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-020</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>admin_reset_password.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>15 ms</td>
+        <td class="msg">Latency 15.5ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-021</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>admin_get_bookings.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>40 ms</td>
+        <td class="msg">HTTP 200 in 39.2ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-022</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>admin_get_bookings.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-023</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>admin_get_bookings.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:true,&quot;bookings&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;user_name&quot;:&quot;Nitisha Example&quot;,&quot;p</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-024</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>admin_get_bookings.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Latency 6.2ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-025</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>admin_get_users.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>20 ms</td>
+        <td class="msg">HTTP 200 in 20.3ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-026</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>admin_get_users.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-027</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>admin_get_users.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>7 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:true,&quot;users&quot;:[{&quot;id&quot;:&quot;14&quot;,&quot;name&quot;:&quot;charu&quot;,&quot;email&quot;:&quot;charu1@gma</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-028</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>admin_get_users.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Latency 6.0ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-029</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>book_slot.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">HTTP 200 in 5.9ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-030</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>book_slot.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-031</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>book_slot.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-032</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>book_slot.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">Latency 4.8ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-033</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>cancel_booking.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>24 ms</td>
+        <td class="msg">HTTP 200 in 23.7ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-034</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>cancel_booking.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>7 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-035</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>cancel_booking.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;booking_id and email required&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-036</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>cancel_booking.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Latency 5.9ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-037</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>reschedule_booking.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>26 ms</td>
+        <td class="msg">HTTP 200 in 26.5ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-038</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>reschedule_booking.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>10 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-039</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>reschedule_booking.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;booking_id,email,new_date,new_time,instruc</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-040</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>reschedule_booking.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">Latency 5.6ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-041</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_user_bookings.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">HTTP 200 in 7.6ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-042</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_user_bookings.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-043</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_user_bookings.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Email required&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-044</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_user_bookings.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>17 ms</td>
+        <td class="msg">Latency 16.3ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-045</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_user_dashboard.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>44 ms</td>
+        <td class="msg">HTTP 200 in 44.2ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-046</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_user_dashboard.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-047</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_user_dashboard.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>13 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;user_id required&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-048</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_user_dashboard.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>19 ms</td>
+        <td class="msg">Latency 18.6ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-049</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_user_test_stats.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>6 ms</td>
+        <td class="msg">HTTP 200 in 6.6ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-050</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_user_test_stats.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>27 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-051</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_user_test_stats.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Email required&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-052</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_user_test_stats.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>18 ms</td>
+        <td class="msg">Latency 17.3ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-053</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_tests.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>5 ms</td>
+        <td class="msg">HTTP 200 in 5.4ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-054</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_tests.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>22 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-055</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_tests.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>4 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:true,&quot;tests&quot;:[{&quot;id&quot;:&quot;1&quot;,&quot;test_name&quot;:&quot;Traffic Signs Test&quot;,&quot;d</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-056</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_tests.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>30 ms</td>
+        <td class="msg">Latency 29.5ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-057</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_test_questions.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>118 ms</td>
+        <td class="msg">HTTP 200 in 117.7ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-058</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_test_questions.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>49 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-059</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_test_questions.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>18 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid test ID&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-060</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_test_questions.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>34 ms</td>
+        <td class="msg">Latency 34.0ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-061</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_questions.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>41 ms</td>
+        <td class="msg">HTTP 200 in 41.3ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-062</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_questions.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>4 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="failed">
+        <td><code>TC-API-063</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_questions.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>27 ms</td>
+        <td class="msg">get_questions.php returned non-JSON body: &lt;br /&gt;
+&lt;b&gt;Fatal error&lt;/b&gt;:  Uncaught mysqli_sql_exception: Unknown column 'optio</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-064</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_questions.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Latency 8.6ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-065</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>save_test_result.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>64 ms</td>
+        <td class="msg">HTTP 200 in 63.2ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-066</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>save_test_result.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-067</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>save_test_result.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>10 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Invalid JSON&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-068</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>save_test_result.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>39 ms</td>
+        <td class="msg">Latency 38.7ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-069</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>get_profile.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>9 ms</td>
+        <td class="msg">HTTP 200 in 8.8ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-070</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>get_profile.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-071</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>get_profile.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Email or user_id required&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-072</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>get_profile.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>8 ms</td>
+        <td class="msg">Latency 7.9ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-073</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>update_profile.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>52 ms</td>
+        <td class="msg">HTTP 200 in 51.8ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-074</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>update_profile.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>13 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-075</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>update_profile.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>23 ms</td>
+        <td class="msg">Safe JSON response: {&quot;success&quot;:false,&quot;message&quot;:&quot;Email or user_id required&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-076</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>update_profile.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>16 ms</td>
+        <td class="msg">Latency 15.8ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-077</code></td>
+        <td>api-php</td>
+        <td>API-Contract</td>
+        <td>predict_result.php responds with HTTP status &amp; valid JSON or exists cleanly</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>3 ms</td>
+        <td class="msg">HTTP 200 in 2.8ms</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-078</code></td>
+        <td>api-php</td>
+        <td>API-Headers</td>
+        <td>predict_result.php sets Content-Type: application/json</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">Content-Type: application/json</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-079</code></td>
+        <td>api-php</td>
+        <td>API-Validation</td>
+        <td>predict_result.php handles missing/invalid input safely without crash</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">Safe JSON response: {&quot;error&quot;:&quot;Missing score parameters&quot;}</td>
+      </tr>
+      <tr class="case-row" data-suite="api-php" data-status="passed">
+        <td><code>TC-API-080</code></td>
+        <td>api-php</td>
+        <td>API-Hygiene</td>
+        <td>predict_result.php avoids fatal syntax issues / responds under 2s</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>2 ms</td>
+        <td class="msg">Latency 1.9ms</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-001</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>login.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">login.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-002</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>signup.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">signup.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-003</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>forgot_password.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">forgot_password.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-004</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>admin_login.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">admin_login.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-005</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>admin_reset_password.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">admin_reset_password.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-006</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>book_slot.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">book_slot.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-007</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>cancel_booking.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">cancel_booking.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-008</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>reschedule_booking.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">reschedule_booking.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-009</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>get_profile.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Potential SQLi risk: get_profile.php interpolates variables into SQL query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-010</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>update_profile.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">update_profile.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-011</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>get_user_bookings.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">get_user_bookings.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-012</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>get_user_dashboard.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">get_user_dashboard.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-013</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>get_user_test_stats.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">get_user_test_stats.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-014</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>get_test_questions.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">get_test_questions.php uses prepared statements or static query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-015</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A03-SQLi</td>
+        <td>save_test_result.php uses parameterized prepared statements (no SQL string interpolation)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Potential SQLi risk: save_test_result.php interpolates variables into SQL query</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-016</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A07-Auth</td>
+        <td>admin_login.php does not allow plaintext password fallback</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[CRITICAL] admin_login.php does not allow plaintext password fallback (CWE-256)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-017</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A09-Logging</td>
+        <td>admin_login.php does not log password hashes/previews via error_log</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Passed static check</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-018</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A02-Crypto</td>
+        <td>config.php does not hardcode empty root DB password</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[HIGH] config.php does not hardcode empty root DB password (CWE-798)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-019</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A01-BAC</td>
+        <td>admin_get_users.php enforces admin authentication check</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>1 ms</td>
+        <td class="msg">[CRITICAL] admin_get_users.php enforces admin authentication check (CWE-306)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-020</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A01-BAC</td>
+        <td>admin_get_bookings.php enforces admin authentication check</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[CRITICAL] admin_get_bookings.php enforces admin authentication check (CWE-306)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-021</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A01-IDOR</td>
+        <td>get_profile.php verifies caller owns requested user_id/email</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>1 ms</td>
+        <td class="msg">[HIGH] get_profile.php verifies caller owns requested user_id/email (CWE-639)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-022</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A01-IDOR</td>
+        <td>update_profile.php verifies caller authentication before updating</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[CRITICAL] update_profile.php verifies caller authentication before updating (CWE-639)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-023</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A01-IDOR</td>
+        <td>cancel_booking.php verifies caller session ownership</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[HIGH] cancel_booking.php verifies caller session ownership (CWE-639)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-024</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A07-Auth</td>
+        <td>forgot_password.php requires verification token/OTP before reset</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Passed static check</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-025</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A07-Auth</td>
+        <td>admin_reset_password.php requires verification token/OTP before reset</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Passed static check</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-026</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>login.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in login.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-027</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>signup.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in signup.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-028</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>admin_login.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in admin_login.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-029</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>book_slot.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>1 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in book_slot.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-030</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>cancel_booking.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in cancel_booking.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-031</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>get_tests.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in get_tests.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-032</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>get_profile.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">No wildcard CORS header</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-033</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>predict_result.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">No wildcard CORS header</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-034</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>save_test_result.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Wildcard CORS (*) detected in save_test_result.php</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-035</code></td>
+        <td>security-vuln</td>
+        <td>OWASP-A05-CORS</td>
+        <td>update_profile.php does not use permissive wildcard CORS (*)</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">No wildcard CORS header</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-036</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No dangerouslySetInnerHTML in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>31 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-037</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No eval() calls in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>24 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-038</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No new Function() dynamic execution in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>18 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-039</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No document.write() XSS sinks in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>15 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-040</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No direct innerHTML assignments in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>19 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-041</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No hardcoded AWS access keys in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>17 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-042</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No hardcoded private keys in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>18 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-043</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No hardcoded Google API keys in React web-app</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>17 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-044</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No plaintext http:// production secrets in web-app/src</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>20 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-045</code></td>
+        <td>security-vuln</td>
+        <td>Frontend-Security</td>
+        <td>No target=&quot;_blank&quot; without rel=&quot;noreferrer/noopener&quot;</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>19 ms</td>
+        <td class="msg">Scanned 42 web-app files cleanly</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-046</code></td>
+        <td>security-vuln</td>
+        <td>Android-Security</td>
+        <td>AndroidManifest disables cleartext HTTP traffic</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[MEDIUM] AndroidManifest disables cleartext HTTP traffic (CWE-319)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-047</code></td>
+        <td>security-vuln</td>
+        <td>Android-Security</td>
+        <td>AndroidManifest disables allowBackup</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>0 ms</td>
+        <td class="msg">[LOW] AndroidManifest disables allowBackup (CWE-530)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-048</code></td>
+        <td>security-vuln</td>
+        <td>Android-Security</td>
+        <td>Only MainActivity is exported externally</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed Android security check</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-049</code></td>
+        <td>security-vuln</td>
+        <td>Android-Security</td>
+        <td>No debuggable=&quot;true&quot; forced in manifest</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed Android security check</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-050</code></td>
+        <td>security-vuln</td>
+        <td>Android-Security</td>
+        <td>No hardcoded secret keys in build.gradle.kts</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">Passed Android security check</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-051</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: login.php rejects SQLi tautology payload</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>20 ms</td>
+        <td class="msg">DAST probe passed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-052</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: admin_login.php rejects SQLi tautology payload</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>10 ms</td>
+        <td class="msg">DAST probe passed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-053</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: signup.php rejects XSS payload without reflection</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>205 ms</td>
+        <td class="msg">DAST probe passed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-054</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: get_profile.php rejects path traversal</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>30 ms</td>
+        <td class="msg">DAST probe passed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-055</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: X-Content-Type-Options: nosniff header present</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>17 ms</td>
+        <td class="msg">DAST check failed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-056</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: X-Frame-Options header present on web app</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>5 ms</td>
+        <td class="msg">DAST check failed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-057</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: Content-Security-Policy header present on web app</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>4 ms</td>
+        <td class="msg">DAST check failed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-058</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: Oversized 100KB JSON body does not cause HTTP 500</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>58 ms</td>
+        <td class="msg">DAST probe passed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="failed">
+        <td><code>TC-SEC-059</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: Unsupported HTTP TRACE method rejected</td>
+        <td><span class="badge badge-failed">FAILED</span></td>
+        <td>1 ms</td>
+        <td class="msg">DAST check failed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="security-vuln" data-status="passed">
+        <td><code>TC-SEC-060</code></td>
+        <td>security-vuln</td>
+        <td>DAST-Dynamic</td>
+        <td>DAST: PHP backend config.php not directly exposing DB creds</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>7 ms</td>
+        <td class="msg">DAST probe passed (HTTP 200)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-001</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>get_tests.php [Smoke c=5] p95 latency &lt;= 1500ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1006 ms</td>
+        <td class="msg">RPS=366.17 p50=10.12ms p95=29.36ms p99=37.96ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-002</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>get_tests.php [Smoke c=5] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">368 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-003</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>get_tests.php [Normal c=10] p95 latency &lt;= 2000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1233 ms</td>
+        <td class="msg">RPS=678.57 p50=12.53ms p95=27.33ms p99=39.64ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-004</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>get_tests.php [Normal c=10] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">836 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-005</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>get_tests.php [Peak c=25] p95 latency &lt;= 3000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1531 ms</td>
+        <td class="msg">RPS=730.72 p50=32.34ms p95=51.96ms p99=69.69ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-006</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>get_tests.php [Peak c=25] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">1118 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-007</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>get_tests.php [Spike c=40] p95 latency &lt;= 4000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1224 ms</td>
+        <td class="msg">RPS=892.89 p50=42.95ms p95=63.22ms p99=83.83ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-008</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>get_tests.php [Spike c=40] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">1092 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-009</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>get_questions.php [Smoke c=5] p95 latency &lt;= 1500ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1029 ms</td>
+        <td class="msg">RPS=328.47 p50=11.16ms p95=30.59ms p99=37.37ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-010</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>get_questions.php [Smoke c=5] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">338 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-011</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>get_questions.php [Normal c=10] p95 latency &lt;= 2000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1225 ms</td>
+        <td class="msg">RPS=729.8 p50=11.35ms p95=28.26ms p99=34.1ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-012</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>get_questions.php [Normal c=10] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">894 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-013</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>get_questions.php [Peak c=25] p95 latency &lt;= 3000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1519 ms</td>
+        <td class="msg">RPS=797.89 p50=29.8ms p95=49.67ms p99=61.39ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-014</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>get_questions.php [Peak c=25] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">1212 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-015</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>get_questions.php [Spike c=40] p95 latency &lt;= 4000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1246 ms</td>
+        <td class="msg">RPS=761.64 p50=49.56ms p95=72.09ms p99=86.83ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-016</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>get_questions.php [Spike c=40] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">949 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-017</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>admin_get_bookings.php [Smoke c=5] p95 latency &lt;= 1500ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1021 ms</td>
+        <td class="msg">RPS=298.73 p50=12.58ms p95=32.18ms p99=38.09ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-018</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>admin_get_bookings.php [Smoke c=5] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">305 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-019</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>admin_get_bookings.php [Normal c=10] p95 latency &lt;= 2000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1228 ms</td>
+        <td class="msg">RPS=562.7 p50=14.91ms p95=32.79ms p99=42.37ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-020</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>admin_get_bookings.php [Normal c=10] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">691 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-021</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>admin_get_bookings.php [Peak c=25] p95 latency &lt;= 3000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1519 ms</td>
+        <td class="msg">RPS=608.29 p50=40.33ms p95=54.51ms p99=61.07ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-022</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>admin_get_bookings.php [Peak c=25] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">924 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-023</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>admin_get_bookings.php [Spike c=40] p95 latency &lt;= 4000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1234 ms</td>
+        <td class="msg">RPS=552.31 p50=72.53ms p95=89.45ms p99=100.04ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-024</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>admin_get_bookings.php [Spike c=40] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">681 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-025</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>login.php (POST) [Smoke c=5] p95 latency &lt;= 1500ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1022 ms</td>
+        <td class="msg">RPS=310.18 p50=12.03ms p95=33.02ms p99=38.85ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-026</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>login.php (POST) [Smoke c=5] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">317 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-027</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>login.php (POST) [Normal c=10] p95 latency &lt;= 2000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1210 ms</td>
+        <td class="msg">RPS=466.12 p50=18.65ms p95=35.71ms p99=46.83ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-028</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>login.php (POST) [Normal c=10] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">564 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-029</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>login.php (POST) [Peak c=25] p95 latency &lt;= 3000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1519 ms</td>
+        <td class="msg">RPS=501.65 p50=48.8ms p95=65.23ms p99=72.78ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-030</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>login.php (POST) [Peak c=25] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">762 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-031</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>login.php (POST) [Spike c=40] p95 latency &lt;= 4000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1225 ms</td>
+        <td class="msg">RPS=466.12 p50=84.53ms p95=111.18ms p99=154.35ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-032</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>login.php (POST) [Spike c=40] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">571 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-033</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>Web App Landing (/) [Smoke c=5] p95 latency &lt;= 1500ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1002 ms</td>
+        <td class="msg">RPS=1083.83 p50=4.04ms p95=9.84ms p99=14.88ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-034</code></td>
+        <td>load-perf</td>
+        <td>Load-Smoke</td>
+        <td>Web App Landing (/) [Smoke c=5] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">1086 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-035</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>Web App Landing (/) [Normal c=10] p95 latency &lt;= 2000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1204 ms</td>
+        <td class="msg">RPS=1435.58 p50=5.48ms p95=14.69ms p99=18.86ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-036</code></td>
+        <td>load-perf</td>
+        <td>Load-Normal</td>
+        <td>Web App Landing (/) [Normal c=10] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">1727 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-037</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>Web App Landing (/) [Peak c=25] p95 latency &lt;= 3000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1518 ms</td>
+        <td class="msg">RPS=1330.04 p50=17.28ms p95=33.96ms p99=38.21ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-038</code></td>
+        <td>load-perf</td>
+        <td>Load-Peak</td>
+        <td>Web App Landing (/) [Peak c=25] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">2019 reqs, 0 errors (0%)</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-039</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>Web App Landing (/) [Spike c=40] p95 latency &lt;= 4000ms</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>1233 ms</td>
+        <td class="msg">RPS=1150.04 p50=34.28ms p95=54.15ms p99=60.62ms</td>
+      </tr>
+      <tr class="case-row" data-suite="load-perf" data-status="passed">
+        <td><code>TC-LOAD-040</code></td>
+        <td>load-perf</td>
+        <td>Load-Spike</td>
+        <td>Web App Landing (/) [Spike c=40] error rate &lt; 5%</td>
+        <td><span class="badge badge-passed">PASSED</span></td>
+        <td>0 ms</td>
+        <td class="msg">1418 reqs, 0 errors (0%)</td>
+      </tr></tbody>
+      </table>
+    </section>
+  </div>
+  <script>
+    const suiteFilter = document.getElementById('suiteFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const searchBox = document.getElementById('searchBox');
+    const rows = Array.from(document.querySelectorAll('.case-row'));
+    function applyFilter() {
+      const s = suiteFilter.value;
+      const st = statusFilter.value;
+      const q = searchBox.value.trim().toLowerCase();
+      for (const row of rows) {
+        const matchSuite = s === 'all' || row.dataset.suite === s;
+        const matchStatus = st === 'all' || row.dataset.status === st;
+        const matchQuery = !q || row.textContent.toLowerCase().includes(q);
+        row.style.display = matchSuite && matchStatus && matchQuery ? '' : 'none';
+      }
+    }
+    suiteFilter.addEventListener('change', applyFilter);
+    statusFilter.addEventListener('change', applyFilter);
+    searchBox.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>

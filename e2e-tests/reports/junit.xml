@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="DriveSmart E2E Suite" tests="400" failures="40" skipped="0" time="73.962">
+  <testcase classname="web-selenium.Routing" name="TC-WEB-001: Route &quot;/&quot; (Landing Page) renders publicly" time="0.673" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-002: Route &quot;/role&quot; (Role Selection Page) renders publicly" time="0.325" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-003: Route &quot;/login&quot; (User Login Page) renders publicly" time="0.325" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-004: Route &quot;/signup&quot; (User Signup Page) renders publicly" time="0.343" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-005: Route &quot;/forgot-password&quot; (User Forgot Password Page) renders publicly" time="0.322" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-006: Route &quot;/admin/login&quot; (Admin Login Page) renders publicly" time="0.324" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-007: Route &quot;/admin/forgot-password&quot; (Admin Forgot Password Page) renders publicly" time="0.313" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-008: Route &quot;/subscription&quot; (Subscription Page) enforces auth guard" time="0.323" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-009: Route &quot;/dashboard&quot; (User Dashboard Page) enforces auth guard" time="0.346" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-010: Route &quot;/book-slot&quot; (Book Slot Page) enforces auth guard" time="0.381" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-011: Route &quot;/bookings&quot; (My Bookings Page) enforces auth guard" time="0.405" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-012: Route &quot;/tests&quot; (Practice Tests Page) enforces auth guard" time="0.322" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-013: Route &quot;/tests/1/review&quot; (Reviewer Page) enforces auth guard" time="0.331" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-014: Route &quot;/tests/1/take&quot; (Quiz Page) enforces auth guard" time="0.310" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-015: Route &quot;/ai-result&quot; (AI Result Page) enforces auth guard" time="0.317" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-016: Route &quot;/flashcards&quot; (Flashcards Page) enforces auth guard" time="0.324" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-017: Route &quot;/profile&quot; (Profile Page) enforces auth guard" time="0.330" />
+  <testcase classname="web-selenium.Routing" name="TC-WEB-018: Route &quot;/admin/dashboard&quot; (Admin Dashboard Page) enforces auth guard" time="0.327" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-019: Unknown path &quot;/does-not-exist&quot; redirects safely to Landing" time="0.358" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-020: Unknown path &quot;/admin/secret&quot; redirects safely to Landing" time="0.368" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-021: Unknown path &quot;/users/999&quot; redirects safely to Landing" time="0.371" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-022: Unknown path &quot;/booking/cancel&quot; redirects safely to Landing" time="0.366" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-023: Unknown path &quot;/api/hack&quot; redirects safely to Landing" time="0.413">
+    <failure message="Unexpected fallback URL: http://127.0.0.1:5173/api/hack">Unexpected fallback URL: http://127.0.0.1:5173/api/hack</failure>
+  </testcase>
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-024: Unknown path &quot;/test/invalid&quot; redirects safely to Landing" time="0.339" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-025: Unknown path &quot;/dashboard/settings&quot; redirects safely to Landing" time="0.350" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-026: Unknown path &quot;/random-path&quot; redirects safely to Landing" time="0.354" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-027: Unknown path &quot;/login/extra&quot; redirects safely to Landing" time="0.336" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-028: Unknown path &quot;/signup/step2&quot; redirects safely to Landing" time="0.345" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-029: Unknown path &quot;/flashcards/999&quot; redirects safely to Landing" time="0.358" />
+  <testcase classname="web-selenium.Routing-Fallback" name="TC-WEB-030: Unknown path &quot;/profile/admin&quot; redirects safely to Landing" time="0.367" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-031: Landing page renders without horizontal overflow on Desktop 1920x1080" time="0.324" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-032: Login page renders cleanly on Desktop 1920x1080" time="0.383" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-033: Landing page renders without horizontal overflow on Laptop 1366x768" time="0.326" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-034: Login page renders cleanly on Laptop 1366x768" time="0.385" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-035: Landing page renders without horizontal overflow on Tablet Landscape 1024x768" time="0.315" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-036: Login page renders cleanly on Tablet Landscape 1024x768" time="0.380" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-037: Landing page renders without horizontal overflow on Tablet Portrait 768x1024" time="0.315" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-038: Login page renders cleanly on Tablet Portrait 768x1024" time="0.380" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-039: Landing page renders without horizontal overflow on Mobile Large 414x896" time="0.666" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-040: Login page renders cleanly on Mobile Large 414x896" time="0.720" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-041: Landing page renders without horizontal overflow on Mobile Small 375x667" time="0.682" />
+  <testcase classname="web-selenium.Responsive" name="TC-WEB-042: Login page renders cleanly on Mobile Small 375x667" time="0.743" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-043: User Login: Empty email and password" time="0.727" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-044: User Login: Valid email with empty password" time="0.771" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-045: User Login: Empty email with valid password" time="0.753" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-046: User Login: Malformed email without @" time="0.816" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-047: User Login: Malformed email without domain" time="0.786" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-048: User Login: Email with leading spaces" time="0.779" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-049: User Login: Email with trailing spaces" time="0.774" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-050: User Login: Email uppercase normalization" time="0.828" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-051: User Login: Single character password" time="0.765" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-052: User Login: SQLi payload in email" time="0.786" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-053: User Login: SQLi comment payload in email" time="0.756" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-054: User Login: XSS script tag in email" time="0.770" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-055: User Login: XSS img onerror in password" time="0.782" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-056: User Login: Very long email (256 chars)" time="0.888" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-057: User Login: Very long password (300 chars)" time="0.933" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-058: User Login: Unicode characters in password" time="0.773" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-059: User Login: Null byte string in email" time="0.759" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-060: User Login: JSON special chars in password" time="0.779" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-061: User Login: Invalid credentials error handling" time="0.780" />
+  <testcase classname="web-selenium.Auth-UserLogin" name="TC-WEB-062: User Login: Tab navigation across login fields" time="0.748" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-063: User Signup: Empty form submission blocked" time="0.394" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-064: User Signup: Missing name shows validation feedback" time="0.370" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-065: User Signup: Missing email shows validation feedback" time="0.353" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-066: User Signup: Missing password shows validation feedback" time="0.374" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-067: User Signup: Invalid email format rejected" time="0.363" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-068: User Signup: Short password (&lt;6 chars) rejected" time="0.362" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-069: User Signup: Password mismatch rejected" time="0.359" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-070: User Signup: Whitespace-only name rejected" time="0.349" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-071: User Signup: XSS payload in name safely escaped" time="0.373" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-072: User Signup: SQLi payload in name safely handled" time="0.374" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-073: User Signup: Long name (200 chars) handled" time="0.363" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-074: User Signup: Duplicate email handling" time="0.368" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-075: User Signup: Email uppercase input accepted/normalized" time="0.374" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-076: User Signup: Password visibility toggle works" time="0.367" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-077: User Signup: Special characters in password allowed" time="0.384" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-078: User Signup: Unicode name supported" time="0.366" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-079: User Signup: Submit button accessible by keyboard" time="0.358" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-080: User Signup: Link back to login page navigates to /login" time="0.722" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-081: User Signup: Form labels present for inputs" time="0.411" />
+  <testcase classname="web-selenium.Auth-Signup" name="TC-WEB-082: User Signup: No unhandled console errors on signup page" time="0.363" />
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-083: Admin login page renders email and password fields" time="0.382">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-084: Admin login rejects empty credentials" time="0.374">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-085: Admin login rejects invalid email format" time="0.374">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-086: Admin login rejects SQLi email payload" time="0.365">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-087: Admin login rejects XSS payload" time="0.364">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-088: Admin login rejects wrong password" time="0.366">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-089: Admin login links to admin forgot password" time="0.381">
+    <failure message="Page /admin/login rendered empty body">Page /admin/login rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-090: Admin forgot password page renders" time="0.367">
+    <failure message="Page /admin/forgot-password rendered empty body">Page /admin/forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-091: Admin forgot password rejects empty email" time="0.356">
+    <failure message="Page /admin/forgot-password rendered empty body">Page /admin/forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-092: Admin forgot password rejects invalid email" time="0.374">
+    <failure message="Page /admin/forgot-password rendered empty body">Page /admin/forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-093: Admin forgot password has password field" time="0.381">
+    <failure message="Page /admin/forgot-password rendered empty body">Page /admin/forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-094: User forgot password page renders" time="0.390">
+    <failure message="Page /forgot-password rendered empty body">Page /forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-095: User forgot password rejects empty email" time="0.376">
+    <failure message="Page /forgot-password rendered empty body">Page /forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-096: User forgot password rejects invalid email" time="0.380">
+    <failure message="Page /forgot-password rendered empty body">Page /forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-097: User forgot password links back to /login" time="0.369">
+    <failure message="Page /forgot-password rendered empty body">Page /forgot-password rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.Auth-Admin-Recovery" name="TC-WEB-098: Role selection page displays User and Admin options" time="0.375">
+    <failure message="Page /role rendered empty body">Page /role rendered empty body</failure>
+  </testcase>
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-099: Component &quot;LandingPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.001" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-100: Component &quot;RoleSelectionPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-101: Component &quot;UserLoginPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.003" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-102: Component &quot;UserSignupPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-103: Component &quot;UserForgotPasswordPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.000" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-104: Component &quot;AdminLoginPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-105: Component &quot;AdminForgotPasswordPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.001" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-106: Component &quot;SubscriptionPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.000" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-107: Component &quot;UserDashboardPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.001" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-108: Component &quot;BookSlotPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.000" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-109: Component &quot;MyBookingsPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.001" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-110: Component &quot;PracticeTestsPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-111: Component &quot;ReviewerPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-112: Component &quot;QuizPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-113: Component &quot;AiResultPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-114: Component &quot;FlashcardsPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.002" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-115: Component &quot;ProfilePage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.003" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-116: Component &quot;AdminDashboardPage.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.003" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-117: Component &quot;../layouts/UserLayout.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.003" />
+  <testcase classname="web-selenium.UI-Components" name="TC-WEB-118: Component &quot;../layouts/AdminLayout.tsx&quot; exists, exports cleanly, and has no debug artifacts" time="0.003" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-119: index.html declares lang attribute" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-120: index.html has document &lt;title&gt;" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-121: index.html has UTF-8 charset" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-122: index.html has viewport meta tag" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-123: Root mount div #root exists" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-124: Main entry module loaded in index.html" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-125: ToastProvider wraps application routes" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-126: AuthProvider wraps application routes" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-127: React Suspense lazy loading enabled" time="0.000" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-128: Button component exists in ui kit" time="0.003" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-129: Input component exists in ui kit" time="0.003" />
+  <testcase classname="web-selenium.Accessibility-Semantics" name="TC-WEB-130: Modal component exists in ui kit" time="0.004" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-131: Landing page loads under 5s budget" time="0.081" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-132: Landing page contains non-empty headings" time="0.075" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-133: No severe JavaScript console errors on Landing" time="0.064" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-134: No severe JavaScript console errors on /login" time="0.040" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-135: Browser back/forward navigation works across public routes" time="0.291" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-136: localStorage starts clean without leaked auth tokens" time="0.057" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-137: Pressing Enter inside empty login form stays on /login" time="0.639" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-138: Page refresh on /login preserves route" time="0.056" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-139: Web app source contains Vite proxy config for /api" time="0.001" />
+  <testcase classname="web-selenium.Hygiene" name="TC-WEB-140: No TypeScript @ts-ignore suppressions across web-app/src" time="0.043" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-001: Activity &quot;.MainActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-002: Activity &quot;.RoleSelectionActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-003: Activity &quot;.userlogin&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-004: Activity &quot;.user_signup&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-005: Activity &quot;.user_forgotpassword&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-006: Activity &quot;.AdminLoginActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-007: Activity &quot;.AdminDashboardActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-008: Activity &quot;.User_homepage&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-009: Activity &quot;.SubscriptionActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-010: Activity &quot;.activity_book_slot&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-011: Activity &quot;.activity_my_bookings&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-012: Activity &quot;.activity_practice_test&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-013: Activity &quot;.activity_question&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-014: Activity &quot;.activity_test&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-015: Activity &quot;.activity_roadtest&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-016: Activity &quot;.ReviewerActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-017: Activity &quot;.FlashcardsActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-018: Activity &quot;.AiResultActivity&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.Manifest-Activities" name="TC-AND-019: Activity &quot;.activity_profile&quot; declared in AndroidManifest.xml" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-020: Layout &quot;activity_main.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-021: Layout &quot;activity_role_selection.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-022: Layout &quot;activity_userlogin.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-023: Layout &quot;activity_user_signup.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-024: Layout &quot;activity_user_forgotpassword.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-025: Layout &quot;activity_admin_login.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-026: Layout &quot;activity_admin_forgotpassword.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-027: Layout &quot;activity_admin_dashboard.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-028: Layout &quot;activity_user_homepage.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-029: Layout &quot;activity_book_slot.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-030: Layout &quot;activity_practice_test.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-031: Layout &quot;activity_question.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-032: Layout &quot;activity_test.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-033: Layout &quot;activity_roadtest.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-034: Layout &quot;activity_reviewer.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-035: Layout &quot;activity_flashcards.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-036: Layout &quot;activity_ai_result.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-037: Layout &quot;activity_profile.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-038: Layout &quot;activity_subscription.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-039: Layout &quot;fragment_home.xml&quot; exists and is well-formed XML" time="0.002" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-040: Layout &quot;fragment_book_slot.xml&quot; exists and is well-formed XML" time="0.000" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-041: Layout &quot;fragment_my_bookings.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-042: Layout &quot;fragment_booked_slots.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-043: Layout &quot;fragment_user_list.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-044: Layout &quot;fragment_profile.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.UI-Layouts" name="TC-AND-045: Layout &quot;fragment_rules.xml&quot; exists and is well-formed XML" time="0.001" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-046: Splash screen displays appName and Get Started button" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-047: Splash screen displays car logo image" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-048: Role Selection shows User card" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-049: Role Selection shows Admin card" time="0.001" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-050: User Login email input accepts text" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-051: User Login password input masks characters" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-052: User Login SHOW password toggle visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-053: User Login button clickable" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-054: User Login Forgot Password link visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-055: User Login Sign Up link visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-056: User Signup name input visible" time="0.001" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-057: User Signup email input visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-058: User Signup password input visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-059: User Signup confirm password input visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-060: User Signup submit button visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-061: Admin Login email input visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-062: Admin Login password input visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-063: Admin Login button visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-064: Book Slot instructor spinner visible" time="0.000" />
+  <testcase classname="android-appium.Appium-E2E" name="TC-AND-065: Book Slot vehicle spinner visible" time="0.001" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-066: BookSlot time slot button &quot;btnTime1&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-067: BookSlot time slot button &quot;btnTime2&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-068: BookSlot time slot button &quot;btnTime3&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-069: BookSlot time slot button &quot;btnTime4&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-070: BookSlot time slot button &quot;btnTime5&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-071: BookSlot time slot button &quot;btnTime6&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-072: BookSlot time slot button &quot;btnTime7&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Appium-BookSlot" name="TC-AND-073: BookSlot time slot button &quot;btnTime8&quot; available and selectable" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-074: App package ID is com.example.drivesmart" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-075: INTERNET permission declared in manifest" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-076: BILLING permission declared for subscriptions" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-077: MainActivity is exported launcher activity" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-078: Retrofit &amp; Gson dependencies configured" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-079: Minimum SDK &gt;= 24 (Android 7.0+)" time="0.000" />
+  <testcase classname="android-appium.Android-Config" name="TC-AND-080: BookSlot confirm button selector mapped (documents btnResetPassword ID bug)" time="0.000" />
+  <testcase classname="api-php.API-Contract" name="TC-API-001: login.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.015" />
+  <testcase classname="api-php.API-Headers" name="TC-API-002: login.php sets Content-Type: application/json" time="0.007" />
+  <testcase classname="api-php.API-Validation" name="TC-API-003: login.php handles missing/invalid input safely without crash" time="0.008" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-004: login.php avoids fatal syntax issues / responds under 2s" time="0.018" />
+  <testcase classname="api-php.API-Contract" name="TC-API-005: signup.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.010" />
+  <testcase classname="api-php.API-Headers" name="TC-API-006: signup.php sets Content-Type: application/json" time="0.006" />
+  <testcase classname="api-php.API-Validation" name="TC-API-007: signup.php handles missing/invalid input safely without crash" time="0.008" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-008: signup.php avoids fatal syntax issues / responds under 2s" time="0.008" />
+  <testcase classname="api-php.API-Contract" name="TC-API-009: forgot_password.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.055" />
+  <testcase classname="api-php.API-Headers" name="TC-API-010: forgot_password.php sets Content-Type: application/json" time="0.007" />
+  <testcase classname="api-php.API-Validation" name="TC-API-011: forgot_password.php handles missing/invalid input safely without crash" time="0.006" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-012: forgot_password.php avoids fatal syntax issues / responds under 2s" time="0.008" />
+  <testcase classname="api-php.API-Contract" name="TC-API-013: admin_login.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.016" />
+  <testcase classname="api-php.API-Headers" name="TC-API-014: admin_login.php sets Content-Type: application/json" time="0.006" />
+  <testcase classname="api-php.API-Validation" name="TC-API-015: admin_login.php handles missing/invalid input safely without crash" time="0.005" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-016: admin_login.php avoids fatal syntax issues / responds under 2s" time="0.007" />
+  <testcase classname="api-php.API-Contract" name="TC-API-017: admin_reset_password.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.023" />
+  <testcase classname="api-php.API-Headers" name="TC-API-018: admin_reset_password.php sets Content-Type: application/json" time="0.016" />
+  <testcase classname="api-php.API-Validation" name="TC-API-019: admin_reset_password.php handles missing/invalid input safely without crash" time="0.020" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-020: admin_reset_password.php avoids fatal syntax issues / responds under 2s" time="0.015" />
+  <testcase classname="api-php.API-Contract" name="TC-API-021: admin_get_bookings.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.040" />
+  <testcase classname="api-php.API-Headers" name="TC-API-022: admin_get_bookings.php sets Content-Type: application/json" time="0.006" />
+  <testcase classname="api-php.API-Validation" name="TC-API-023: admin_get_bookings.php handles missing/invalid input safely without crash" time="0.006" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-024: admin_get_bookings.php avoids fatal syntax issues / responds under 2s" time="0.006" />
+  <testcase classname="api-php.API-Contract" name="TC-API-025: admin_get_users.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.020" />
+  <testcase classname="api-php.API-Headers" name="TC-API-026: admin_get_users.php sets Content-Type: application/json" time="0.006" />
+  <testcase classname="api-php.API-Validation" name="TC-API-027: admin_get_users.php handles missing/invalid input safely without crash" time="0.007" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-028: admin_get_users.php avoids fatal syntax issues / responds under 2s" time="0.006" />
+  <testcase classname="api-php.API-Contract" name="TC-API-029: book_slot.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.006" />
+  <testcase classname="api-php.API-Headers" name="TC-API-030: book_slot.php sets Content-Type: application/json" time="0.005" />
+  <testcase classname="api-php.API-Validation" name="TC-API-031: book_slot.php handles missing/invalid input safely without crash" time="0.006" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-032: book_slot.php avoids fatal syntax issues / responds under 2s" time="0.005" />
+  <testcase classname="api-php.API-Contract" name="TC-API-033: cancel_booking.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.024" />
+  <testcase classname="api-php.API-Headers" name="TC-API-034: cancel_booking.php sets Content-Type: application/json" time="0.007" />
+  <testcase classname="api-php.API-Validation" name="TC-API-035: cancel_booking.php handles missing/invalid input safely without crash" time="0.008" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-036: cancel_booking.php avoids fatal syntax issues / responds under 2s" time="0.006" />
+  <testcase classname="api-php.API-Contract" name="TC-API-037: reschedule_booking.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.026" />
+  <testcase classname="api-php.API-Headers" name="TC-API-038: reschedule_booking.php sets Content-Type: application/json" time="0.010" />
+  <testcase classname="api-php.API-Validation" name="TC-API-039: reschedule_booking.php handles missing/invalid input safely without crash" time="0.005" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-040: reschedule_booking.php avoids fatal syntax issues / responds under 2s" time="0.005" />
+  <testcase classname="api-php.API-Contract" name="TC-API-041: get_user_bookings.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.008" />
+  <testcase classname="api-php.API-Headers" name="TC-API-042: get_user_bookings.php sets Content-Type: application/json" time="0.008" />
+  <testcase classname="api-php.API-Validation" name="TC-API-043: get_user_bookings.php handles missing/invalid input safely without crash" time="0.006" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-044: get_user_bookings.php avoids fatal syntax issues / responds under 2s" time="0.017" />
+  <testcase classname="api-php.API-Contract" name="TC-API-045: get_user_dashboard.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.044" />
+  <testcase classname="api-php.API-Headers" name="TC-API-046: get_user_dashboard.php sets Content-Type: application/json" time="0.005" />
+  <testcase classname="api-php.API-Validation" name="TC-API-047: get_user_dashboard.php handles missing/invalid input safely without crash" time="0.013" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-048: get_user_dashboard.php avoids fatal syntax issues / responds under 2s" time="0.019" />
+  <testcase classname="api-php.API-Contract" name="TC-API-049: get_user_test_stats.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.006" />
+  <testcase classname="api-php.API-Headers" name="TC-API-050: get_user_test_stats.php sets Content-Type: application/json" time="0.027" />
+  <testcase classname="api-php.API-Validation" name="TC-API-051: get_user_test_stats.php handles missing/invalid input safely without crash" time="0.003" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-052: get_user_test_stats.php avoids fatal syntax issues / responds under 2s" time="0.018" />
+  <testcase classname="api-php.API-Contract" name="TC-API-053: get_tests.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.005" />
+  <testcase classname="api-php.API-Headers" name="TC-API-054: get_tests.php sets Content-Type: application/json" time="0.022" />
+  <testcase classname="api-php.API-Validation" name="TC-API-055: get_tests.php handles missing/invalid input safely without crash" time="0.004" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-056: get_tests.php avoids fatal syntax issues / responds under 2s" time="0.030" />
+  <testcase classname="api-php.API-Contract" name="TC-API-057: get_test_questions.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.118" />
+  <testcase classname="api-php.API-Headers" name="TC-API-058: get_test_questions.php sets Content-Type: application/json" time="0.049" />
+  <testcase classname="api-php.API-Validation" name="TC-API-059: get_test_questions.php handles missing/invalid input safely without crash" time="0.018" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-060: get_test_questions.php avoids fatal syntax issues / responds under 2s" time="0.034" />
+  <testcase classname="api-php.API-Contract" name="TC-API-061: get_questions.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.041" />
+  <testcase classname="api-php.API-Headers" name="TC-API-062: get_questions.php sets Content-Type: application/json" time="0.004" />
+  <testcase classname="api-php.API-Validation" name="TC-API-063: get_questions.php handles missing/invalid input safely without crash" time="0.027">
+    <failure message="get_questions.php returned non-JSON body: &lt;br /&gt;
+&lt;b&gt;Fatal error&lt;/b&gt;:  Uncaught mysqli_sql_exception: Unknown column &apos;optio">get_questions.php returned non-JSON body: &lt;br /&gt;
+&lt;b&gt;Fatal error&lt;/b&gt;:  Uncaught mysqli_sql_exception: Unknown column &apos;optio</failure>
+  </testcase>
+  <testcase classname="api-php.API-Hygiene" name="TC-API-064: get_questions.php avoids fatal syntax issues / responds under 2s" time="0.008" />
+  <testcase classname="api-php.API-Contract" name="TC-API-065: save_test_result.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.064" />
+  <testcase classname="api-php.API-Headers" name="TC-API-066: save_test_result.php sets Content-Type: application/json" time="0.008" />
+  <testcase classname="api-php.API-Validation" name="TC-API-067: save_test_result.php handles missing/invalid input safely without crash" time="0.010" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-068: save_test_result.php avoids fatal syntax issues / responds under 2s" time="0.039" />
+  <testcase classname="api-php.API-Contract" name="TC-API-069: get_profile.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.009" />
+  <testcase classname="api-php.API-Headers" name="TC-API-070: get_profile.php sets Content-Type: application/json" time="0.008" />
+  <testcase classname="api-php.API-Validation" name="TC-API-071: get_profile.php handles missing/invalid input safely without crash" time="0.008" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-072: get_profile.php avoids fatal syntax issues / responds under 2s" time="0.008" />
+  <testcase classname="api-php.API-Contract" name="TC-API-073: update_profile.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.052" />
+  <testcase classname="api-php.API-Headers" name="TC-API-074: update_profile.php sets Content-Type: application/json" time="0.013" />
+  <testcase classname="api-php.API-Validation" name="TC-API-075: update_profile.php handles missing/invalid input safely without crash" time="0.023" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-076: update_profile.php avoids fatal syntax issues / responds under 2s" time="0.016" />
+  <testcase classname="api-php.API-Contract" name="TC-API-077: predict_result.php responds with HTTP status &amp; valid JSON or exists cleanly" time="0.003" />
+  <testcase classname="api-php.API-Headers" name="TC-API-078: predict_result.php sets Content-Type: application/json" time="0.002" />
+  <testcase classname="api-php.API-Validation" name="TC-API-079: predict_result.php handles missing/invalid input safely without crash" time="0.002" />
+  <testcase classname="api-php.API-Hygiene" name="TC-API-080: predict_result.php avoids fatal syntax issues / responds under 2s" time="0.002" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-001: login.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-002: signup.php uses parameterized prepared statements (no SQL string interpolation)" time="0.001" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-003: forgot_password.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-004: admin_login.php uses parameterized prepared statements (no SQL string interpolation)" time="0.001" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-005: admin_reset_password.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-006: book_slot.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-007: cancel_booking.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-008: reschedule_booking.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-009: get_profile.php uses parameterized prepared statements (no SQL string interpolation)" time="0.001">
+    <failure message="Potential SQLi risk: get_profile.php interpolates variables into SQL query">Potential SQLi risk: get_profile.php interpolates variables into SQL query</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-010: update_profile.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-011: get_user_bookings.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-012: get_user_dashboard.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-013: get_user_test_stats.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-014: get_test_questions.php uses parameterized prepared statements (no SQL string interpolation)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A03-SQLi" name="TC-SEC-015: save_test_result.php uses parameterized prepared statements (no SQL string interpolation)" time="0.001">
+    <failure message="Potential SQLi risk: save_test_result.php interpolates variables into SQL query">Potential SQLi risk: save_test_result.php interpolates variables into SQL query</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A07-Auth" name="TC-SEC-016: admin_login.php does not allow plaintext password fallback" time="0.000">
+    <failure message="[CRITICAL] admin_login.php does not allow plaintext password fallback (CWE-256)">[CRITICAL] admin_login.php does not allow plaintext password fallback (CWE-256)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A09-Logging" name="TC-SEC-017: admin_login.php does not log password hashes/previews via error_log" time="0.001" />
+  <testcase classname="security-vuln.OWASP-A02-Crypto" name="TC-SEC-018: config.php does not hardcode empty root DB password" time="0.000">
+    <failure message="[HIGH] config.php does not hardcode empty root DB password (CWE-798)">[HIGH] config.php does not hardcode empty root DB password (CWE-798)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A01-BAC" name="TC-SEC-019: admin_get_users.php enforces admin authentication check" time="0.001">
+    <failure message="[CRITICAL] admin_get_users.php enforces admin authentication check (CWE-306)">[CRITICAL] admin_get_users.php enforces admin authentication check (CWE-306)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A01-BAC" name="TC-SEC-020: admin_get_bookings.php enforces admin authentication check" time="0.000">
+    <failure message="[CRITICAL] admin_get_bookings.php enforces admin authentication check (CWE-306)">[CRITICAL] admin_get_bookings.php enforces admin authentication check (CWE-306)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A01-IDOR" name="TC-SEC-021: get_profile.php verifies caller owns requested user_id/email" time="0.001">
+    <failure message="[HIGH] get_profile.php verifies caller owns requested user_id/email (CWE-639)">[HIGH] get_profile.php verifies caller owns requested user_id/email (CWE-639)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A01-IDOR" name="TC-SEC-022: update_profile.php verifies caller authentication before updating" time="0.000">
+    <failure message="[CRITICAL] update_profile.php verifies caller authentication before updating (CWE-639)">[CRITICAL] update_profile.php verifies caller authentication before updating (CWE-639)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A01-IDOR" name="TC-SEC-023: cancel_booking.php verifies caller session ownership" time="0.000">
+    <failure message="[HIGH] cancel_booking.php verifies caller session ownership (CWE-639)">[HIGH] cancel_booking.php verifies caller session ownership (CWE-639)</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A07-Auth" name="TC-SEC-024: forgot_password.php requires verification token/OTP before reset" time="0.001" />
+  <testcase classname="security-vuln.OWASP-A07-Auth" name="TC-SEC-025: admin_reset_password.php requires verification token/OTP before reset" time="0.001" />
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-026: login.php does not use permissive wildcard CORS (*)" time="0.000">
+    <failure message="Wildcard CORS (*) detected in login.php">Wildcard CORS (*) detected in login.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-027: signup.php does not use permissive wildcard CORS (*)" time="0.000">
+    <failure message="Wildcard CORS (*) detected in signup.php">Wildcard CORS (*) detected in signup.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-028: admin_login.php does not use permissive wildcard CORS (*)" time="0.000">
+    <failure message="Wildcard CORS (*) detected in admin_login.php">Wildcard CORS (*) detected in admin_login.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-029: book_slot.php does not use permissive wildcard CORS (*)" time="0.001">
+    <failure message="Wildcard CORS (*) detected in book_slot.php">Wildcard CORS (*) detected in book_slot.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-030: cancel_booking.php does not use permissive wildcard CORS (*)" time="0.000">
+    <failure message="Wildcard CORS (*) detected in cancel_booking.php">Wildcard CORS (*) detected in cancel_booking.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-031: get_tests.php does not use permissive wildcard CORS (*)" time="0.000">
+    <failure message="Wildcard CORS (*) detected in get_tests.php">Wildcard CORS (*) detected in get_tests.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-032: get_profile.php does not use permissive wildcard CORS (*)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-033: predict_result.php does not use permissive wildcard CORS (*)" time="0.000" />
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-034: save_test_result.php does not use permissive wildcard CORS (*)" time="0.000">
+    <failure message="Wildcard CORS (*) detected in save_test_result.php">Wildcard CORS (*) detected in save_test_result.php</failure>
+  </testcase>
+  <testcase classname="security-vuln.OWASP-A05-CORS" name="TC-SEC-035: update_profile.php does not use permissive wildcard CORS (*)" time="0.000" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-036: No dangerouslySetInnerHTML in React web-app" time="0.031" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-037: No eval() calls in React web-app" time="0.024" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-038: No new Function() dynamic execution in React web-app" time="0.018" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-039: No document.write() XSS sinks in React web-app" time="0.015" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-040: No direct innerHTML assignments in React web-app" time="0.019" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-041: No hardcoded AWS access keys in React web-app" time="0.017" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-042: No hardcoded private keys in React web-app" time="0.018" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-043: No hardcoded Google API keys in React web-app" time="0.017" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-044: No plaintext http:// production secrets in web-app/src" time="0.020" />
+  <testcase classname="security-vuln.Frontend-Security" name="TC-SEC-045: No target=&quot;_blank&quot; without rel=&quot;noreferrer/noopener&quot;" time="0.019" />
+  <testcase classname="security-vuln.Android-Security" name="TC-SEC-046: AndroidManifest disables cleartext HTTP traffic" time="0.000">
+    <failure message="[MEDIUM] AndroidManifest disables cleartext HTTP traffic (CWE-319)">[MEDIUM] AndroidManifest disables cleartext HTTP traffic (CWE-319)</failure>
+  </testcase>
+  <testcase classname="security-vuln.Android-Security" name="TC-SEC-047: AndroidManifest disables allowBackup" time="0.000">
+    <failure message="[LOW] AndroidManifest disables allowBackup (CWE-530)">[LOW] AndroidManifest disables allowBackup (CWE-530)</failure>
+  </testcase>
+  <testcase classname="security-vuln.Android-Security" name="TC-SEC-048: Only MainActivity is exported externally" time="0.000" />
+  <testcase classname="security-vuln.Android-Security" name="TC-SEC-049: No debuggable=&quot;true&quot; forced in manifest" time="0.000" />
+  <testcase classname="security-vuln.Android-Security" name="TC-SEC-050: No hardcoded secret keys in build.gradle.kts" time="0.000" />
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-051: DAST: login.php rejects SQLi tautology payload" time="0.020" />
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-052: DAST: admin_login.php rejects SQLi tautology payload" time="0.010" />
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-053: DAST: signup.php rejects XSS payload without reflection" time="0.205" />
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-054: DAST: get_profile.php rejects path traversal" time="0.030" />
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-055: DAST: X-Content-Type-Options: nosniff header present" time="0.017">
+    <failure message="DAST check failed (HTTP 200)">DAST check failed (HTTP 200)</failure>
+  </testcase>
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-056: DAST: X-Frame-Options header present on web app" time="0.005">
+    <failure message="DAST check failed (HTTP 200)">DAST check failed (HTTP 200)</failure>
+  </testcase>
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-057: DAST: Content-Security-Policy header present on web app" time="0.004">
+    <failure message="DAST check failed (HTTP 200)">DAST check failed (HTTP 200)</failure>
+  </testcase>
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-058: DAST: Oversized 100KB JSON body does not cause HTTP 500" time="0.058" />
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-059: DAST: Unsupported HTTP TRACE method rejected" time="0.001">
+    <failure message="DAST check failed (HTTP 200)">DAST check failed (HTTP 200)</failure>
+  </testcase>
+  <testcase classname="security-vuln.DAST-Dynamic" name="TC-SEC-060: DAST: PHP backend config.php not directly exposing DB creds" time="0.007" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-001: get_tests.php [Smoke c=5] p95 latency &lt;= 1500ms" time="1.006" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-002: get_tests.php [Smoke c=5] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-003: get_tests.php [Normal c=10] p95 latency &lt;= 2000ms" time="1.233" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-004: get_tests.php [Normal c=10] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-005: get_tests.php [Peak c=25] p95 latency &lt;= 3000ms" time="1.531" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-006: get_tests.php [Peak c=25] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-007: get_tests.php [Spike c=40] p95 latency &lt;= 4000ms" time="1.224" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-008: get_tests.php [Spike c=40] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-009: get_questions.php [Smoke c=5] p95 latency &lt;= 1500ms" time="1.029" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-010: get_questions.php [Smoke c=5] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-011: get_questions.php [Normal c=10] p95 latency &lt;= 2000ms" time="1.225" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-012: get_questions.php [Normal c=10] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-013: get_questions.php [Peak c=25] p95 latency &lt;= 3000ms" time="1.519" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-014: get_questions.php [Peak c=25] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-015: get_questions.php [Spike c=40] p95 latency &lt;= 4000ms" time="1.246" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-016: get_questions.php [Spike c=40] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-017: admin_get_bookings.php [Smoke c=5] p95 latency &lt;= 1500ms" time="1.021" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-018: admin_get_bookings.php [Smoke c=5] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-019: admin_get_bookings.php [Normal c=10] p95 latency &lt;= 2000ms" time="1.228" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-020: admin_get_bookings.php [Normal c=10] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-021: admin_get_bookings.php [Peak c=25] p95 latency &lt;= 3000ms" time="1.519" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-022: admin_get_bookings.php [Peak c=25] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-023: admin_get_bookings.php [Spike c=40] p95 latency &lt;= 4000ms" time="1.234" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-024: admin_get_bookings.php [Spike c=40] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-025: login.php (POST) [Smoke c=5] p95 latency &lt;= 1500ms" time="1.022" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-026: login.php (POST) [Smoke c=5] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-027: login.php (POST) [Normal c=10] p95 latency &lt;= 2000ms" time="1.210" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-028: login.php (POST) [Normal c=10] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-029: login.php (POST) [Peak c=25] p95 latency &lt;= 3000ms" time="1.519" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-030: login.php (POST) [Peak c=25] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-031: login.php (POST) [Spike c=40] p95 latency &lt;= 4000ms" time="1.225" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-032: login.php (POST) [Spike c=40] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-033: Web App Landing (/) [Smoke c=5] p95 latency &lt;= 1500ms" time="1.002" />
+  <testcase classname="load-perf.Load-Smoke" name="TC-LOAD-034: Web App Landing (/) [Smoke c=5] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-035: Web App Landing (/) [Normal c=10] p95 latency &lt;= 2000ms" time="1.204" />
+  <testcase classname="load-perf.Load-Normal" name="TC-LOAD-036: Web App Landing (/) [Normal c=10] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-037: Web App Landing (/) [Peak c=25] p95 latency &lt;= 3000ms" time="1.518" />
+  <testcase classname="load-perf.Load-Peak" name="TC-LOAD-038: Web App Landing (/) [Peak c=25] error rate &lt; 5%" time="0.000" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-039: Web App Landing (/) [Spike c=40] p95 latency &lt;= 4000ms" time="1.233" />
+  <testcase classname="load-perf.Load-Spike" name="TC-LOAD-040: Web App Landing (/) [Spike c=40] error rate &lt; 5%" time="0.000" />
+</testsuite>

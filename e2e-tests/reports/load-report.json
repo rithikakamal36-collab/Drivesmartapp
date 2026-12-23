@@ -1,0 +1,488 @@
+{
+  "generatedAt": "2026-12-23T07:36:40.243Z",
+  "liveApi": true,
+  "liveWeb": true,
+  "totalProfiles": 20,
+  "profiles": [
+    {
+      "name": "get_tests.php",
+      "level": "Smoke",
+      "url": "http://127.0.0.1/drivesmart/get_tests.php",
+      "method": "GET",
+      "concurrency": 5,
+      "durationMs": 1005,
+      "totalRequests": 368,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 366.17,
+      "throughputKBps": 144.47,
+      "latencyMs": {
+        "min": 6.64,
+        "avg": 13.55,
+        "p50": 10.12,
+        "p95": 29.36,
+        "p99": 37.96,
+        "max": 40.14
+      },
+      "statusCounts": {
+        "200": 368
+      }
+    },
+    {
+      "name": "get_tests.php",
+      "level": "Normal",
+      "url": "http://127.0.0.1/drivesmart/get_tests.php",
+      "method": "GET",
+      "concurrency": 10,
+      "durationMs": 1233,
+      "totalRequests": 836,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 678.57,
+      "throughputKBps": 267.72,
+      "latencyMs": {
+        "min": 6.55,
+        "avg": 14.43,
+        "p50": 12.53,
+        "p95": 27.33,
+        "p99": 39.64,
+        "max": 45.73
+      },
+      "statusCounts": {
+        "200": 836
+      }
+    },
+    {
+      "name": "get_tests.php",
+      "level": "Peak",
+      "url": "http://127.0.0.1/drivesmart/get_tests.php",
+      "method": "GET",
+      "concurrency": 25,
+      "durationMs": 1531,
+      "totalRequests": 1118,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 730.72,
+      "throughputKBps": 288.29,
+      "latencyMs": {
+        "min": 7.1,
+        "avg": 33.67,
+        "p50": 32.34,
+        "p95": 51.96,
+        "p99": 69.69,
+        "max": 128.2
+      },
+      "statusCounts": {
+        "200": 1118
+      }
+    },
+    {
+      "name": "get_tests.php",
+      "level": "Spike",
+      "url": "http://127.0.0.1/drivesmart/get_tests.php",
+      "method": "GET",
+      "concurrency": 40,
+      "durationMs": 1224,
+      "totalRequests": 1092,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 892.89,
+      "throughputKBps": 352.27,
+      "latencyMs": {
+        "min": 17.37,
+        "avg": 44.4,
+        "p50": 42.95,
+        "p95": 63.22,
+        "p99": 83.83,
+        "max": 123.82
+      },
+      "statusCounts": {
+        "200": 1092
+      }
+    },
+    {
+      "name": "get_questions.php",
+      "level": "Smoke",
+      "url": "http://127.0.0.1/drivesmart/get_questions.php",
+      "method": "GET",
+      "concurrency": 5,
+      "durationMs": 1029,
+      "totalRequests": 338,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 328.47,
+      "throughputKBps": 116.44,
+      "latencyMs": {
+        "min": 5.19,
+        "avg": 14.89,
+        "p50": 11.16,
+        "p95": 30.59,
+        "p99": 37.37,
+        "max": 43.99
+      },
+      "statusCounts": {
+        "200": 338
+      }
+    },
+    {
+      "name": "get_questions.php",
+      "level": "Normal",
+      "url": "http://127.0.0.1/drivesmart/get_questions.php",
+      "method": "GET",
+      "concurrency": 10,
+      "durationMs": 1225,
+      "totalRequests": 894,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 729.8,
+      "throughputKBps": 258.71,
+      "latencyMs": {
+        "min": 3.64,
+        "avg": 13.47,
+        "p50": 11.35,
+        "p95": 28.26,
+        "p99": 34.1,
+        "max": 38.68
+      },
+      "statusCounts": {
+        "200": 894
+      }
+    },
+    {
+      "name": "get_questions.php",
+      "level": "Peak",
+      "url": "http://127.0.0.1/drivesmart/get_questions.php",
+      "method": "GET",
+      "concurrency": 25,
+      "durationMs": 1519,
+      "totalRequests": 1212,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 797.89,
+      "throughputKBps": 282.85,
+      "latencyMs": {
+        "min": 8.78,
+        "avg": 31.12,
+        "p50": 29.8,
+        "p95": 49.67,
+        "p99": 61.39,
+        "max": 80.2
+      },
+      "statusCounts": {
+        "200": 1212
+      }
+    },
+    {
+      "name": "get_questions.php",
+      "level": "Spike",
+      "url": "http://127.0.0.1/drivesmart/get_questions.php",
+      "method": "GET",
+      "concurrency": 40,
+      "durationMs": 1246,
+      "totalRequests": 949,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 761.64,
+      "throughputKBps": 269.99,
+      "latencyMs": {
+        "min": 23.49,
+        "avg": 51.11,
+        "p50": 49.56,
+        "p95": 72.09,
+        "p99": 86.83,
+        "max": 93.77
+      },
+      "statusCounts": {
+        "200": 949
+      }
+    },
+    {
+      "name": "admin_get_bookings.php",
+      "level": "Smoke",
+      "url": "http://127.0.0.1/drivesmart/admin_get_bookings.php",
+      "method": "GET",
+      "concurrency": 5,
+      "durationMs": 1021,
+      "totalRequests": 305,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 298.73,
+      "throughputKBps": 849.8,
+      "latencyMs": {
+        "min": 6.95,
+        "avg": 16.57,
+        "p50": 12.58,
+        "p95": 32.18,
+        "p99": 38.09,
+        "max": 43.38
+      },
+      "statusCounts": {
+        "200": 305
+      }
+    },
+    {
+      "name": "admin_get_bookings.php",
+      "level": "Normal",
+      "url": "http://127.0.0.1/drivesmart/admin_get_bookings.php",
+      "method": "GET",
+      "concurrency": 10,
+      "durationMs": 1228,
+      "totalRequests": 691,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 562.7,
+      "throughputKBps": 1600.74,
+      "latencyMs": {
+        "min": 6.47,
+        "avg": 17.53,
+        "p50": 14.91,
+        "p95": 32.79,
+        "p99": 42.37,
+        "max": 48.1
+      },
+      "statusCounts": {
+        "200": 691
+      }
+    },
+    {
+      "name": "admin_get_bookings.php",
+      "level": "Peak",
+      "url": "http://127.0.0.1/drivesmart/admin_get_bookings.php",
+      "method": "GET",
+      "concurrency": 25,
+      "durationMs": 1519,
+      "totalRequests": 924,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 608.29,
+      "throughputKBps": 1730.43,
+      "latencyMs": {
+        "min": 15.64,
+        "avg": 40.87,
+        "p50": 40.33,
+        "p95": 54.51,
+        "p99": 61.07,
+        "max": 76.2
+      },
+      "statusCounts": {
+        "200": 924
+      }
+    },
+    {
+      "name": "admin_get_bookings.php",
+      "level": "Spike",
+      "url": "http://127.0.0.1/drivesmart/admin_get_bookings.php",
+      "method": "GET",
+      "concurrency": 40,
+      "durationMs": 1234,
+      "totalRequests": 681,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 552.31,
+      "throughputKBps": 1571.18,
+      "latencyMs": {
+        "min": 31.89,
+        "avg": 71.72,
+        "p50": 72.53,
+        "p95": 89.45,
+        "p99": 100.04,
+        "max": 113.39
+      },
+      "statusCounts": {
+        "200": 681
+      }
+    },
+    {
+      "name": "login.php (POST)",
+      "level": "Smoke",
+      "url": "http://127.0.0.1/drivesmart/login.php",
+      "method": "POST",
+      "concurrency": 5,
+      "durationMs": 1022,
+      "totalRequests": 317,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 310.18,
+      "throughputKBps": 14.84,
+      "latencyMs": {
+        "min": 5.96,
+        "avg": 15.85,
+        "p50": 12.03,
+        "p95": 33.02,
+        "p99": 38.85,
+        "max": 43.96
+      },
+      "statusCounts": {
+        "200": 317
+      }
+    },
+    {
+      "name": "login.php (POST)",
+      "level": "Normal",
+      "url": "http://127.0.0.1/drivesmart/login.php",
+      "method": "POST",
+      "concurrency": 10,
+      "durationMs": 1210,
+      "totalRequests": 564,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 466.12,
+      "throughputKBps": 22.3,
+      "latencyMs": {
+        "min": 8.87,
+        "avg": 21.33,
+        "p50": 18.65,
+        "p95": 35.71,
+        "p99": 46.83,
+        "max": 50.25
+      },
+      "statusCounts": {
+        "200": 564
+      }
+    },
+    {
+      "name": "login.php (POST)",
+      "level": "Peak",
+      "url": "http://127.0.0.1/drivesmart/login.php",
+      "method": "POST",
+      "concurrency": 25,
+      "durationMs": 1519,
+      "totalRequests": 762,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 501.65,
+      "throughputKBps": 24,
+      "latencyMs": {
+        "min": 26.88,
+        "avg": 49.53,
+        "p50": 48.8,
+        "p95": 65.23,
+        "p99": 72.78,
+        "max": 90.68
+      },
+      "statusCounts": {
+        "200": 762
+      }
+    },
+    {
+      "name": "login.php (POST)",
+      "level": "Spike",
+      "url": "http://127.0.0.1/drivesmart/login.php",
+      "method": "POST",
+      "concurrency": 40,
+      "durationMs": 1225,
+      "totalRequests": 571,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 466.12,
+      "throughputKBps": 22.3,
+      "latencyMs": {
+        "min": 30.33,
+        "avg": 85.03,
+        "p50": 84.53,
+        "p95": 111.18,
+        "p99": 154.35,
+        "max": 198.22
+      },
+      "statusCounts": {
+        "200": 571
+      }
+    },
+    {
+      "name": "Web App Landing (/)",
+      "level": "Smoke",
+      "url": "http://127.0.0.1:5173/",
+      "method": "GET",
+      "concurrency": 5,
+      "durationMs": 1002,
+      "totalRequests": 1086,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 1083.83,
+      "throughputKBps": 442.42,
+      "latencyMs": {
+        "min": 0.89,
+        "avg": 4.57,
+        "p50": 4.04,
+        "p95": 9.84,
+        "p99": 14.88,
+        "max": 18.44
+      },
+      "statusCounts": {
+        "200": 1086
+      }
+    },
+    {
+      "name": "Web App Landing (/)",
+      "level": "Normal",
+      "url": "http://127.0.0.1:5173/",
+      "method": "GET",
+      "concurrency": 10,
+      "durationMs": 1204,
+      "totalRequests": 1727,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 1435.58,
+      "throughputKBps": 586.01,
+      "latencyMs": {
+        "min": 2.18,
+        "avg": 6.93,
+        "p50": 5.48,
+        "p95": 14.69,
+        "p99": 18.86,
+        "max": 25.06
+      },
+      "statusCounts": {
+        "200": 1727
+      }
+    },
+    {
+      "name": "Web App Landing (/)",
+      "level": "Peak",
+      "url": "http://127.0.0.1:5173/",
+      "method": "GET",
+      "concurrency": 25,
+      "durationMs": 1518,
+      "totalRequests": 2019,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 1330.04,
+      "throughputKBps": 542.93,
+      "latencyMs": {
+        "min": 3.31,
+        "avg": 18.67,
+        "p50": 17.28,
+        "p95": 33.96,
+        "p99": 38.21,
+        "max": 46.05
+      },
+      "statusCounts": {
+        "200": 2019
+      }
+    },
+    {
+      "name": "Web App Landing (/)",
+      "level": "Spike",
+      "url": "http://127.0.0.1:5173/",
+      "method": "GET",
+      "concurrency": 40,
+      "durationMs": 1233,
+      "totalRequests": 1418,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 1150.04,
+      "throughputKBps": 469.45,
+      "latencyMs": {
+        "min": 9.33,
+        "avg": 34.22,
+        "p50": 34.28,
+        "p95": 54.15,
+        "p99": 60.62,
+        "max": 67.86
+      },
+      "statusCounts": {
+        "200": 1418
+      }
+    }
+  ]
+}
