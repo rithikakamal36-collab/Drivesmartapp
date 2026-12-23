@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Red Circle Background -->
+    <path
+        android:fillColor="#DC3545"
+        android:pathData="M 50,5 A 45,45 0 1,1 49.9,5 Z" />
+
+    <!-- White Horizontal Bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 18,42 L 82,42 L 82,58 L 18,58 Z" />
+
+</vector>

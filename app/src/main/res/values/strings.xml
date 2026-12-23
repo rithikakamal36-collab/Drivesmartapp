@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DriveSmart</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="back_button_desc">Back</string>
+    <string name="hi_nitisha">HI, NITISHA</string>
+    <string name="upcoming_session">Upcoming Session</string>
+    <string name="confirmed">Confirmed</string>
+    <string name="time_10_00_am">10:00 AM</string>
+    <string name="south_johnson">South Johnson</string>
+    <string name="toyota_corolla">Toyota Corolla</string>
+    <string name="book_slot">Book Slot</string>
+    <string name="schedule_your_next_lesson">Schedule your\nnext lesson</string>
+    <string name="test">Test</string>
+    <string name="practice_for_your_exam">Practice for your\nexam</string>
+    <string name="my_bookings">My Bookings</string>
+    <string name="view_your_schedule">View your\nschedule</string>
+    <string name="profile">Profile</string>
+    <string name="manage_your_account">Manage your\naccount</string>
+    <string name="nov_14_2025">Nov 14, 2025</string>
+    <string name="book_your_slot">Book Your Slot</string>
+    <string name="schedule_your_driving_session">Schedule your driving session</string>
+    <string name="select_date">Select Date</string>
+    <string name="instructor">Instructor</string>
+    <string name="vehicle_type">Vehicle Type</string>
+    <string name="available_time_slots">Available Time Slots</string>
+    <string name="time_9_00_am">9:00 AM</string>
+    <string name="time_11_00_am">11:00 AM</string>
+    <string name="time_1_00_pm">1:00 PM</string>
+    <string name="time_2_00_pm">2:00 PM</string>
+    <string name="time_3_00_pm">3:00 PM</string>
+    <string name="time_4_00_pm">4:00 PM</string>
+    <string name="time_5_00_pm">5:00 PM</string>
+    <string name="confirm_booking">Confirm Booking</string>
+
+    <!-- Practice Test Strings -->
+    <string name="practice_test_title">Practice Test</string>
+    <string name="practice_test_subtitle">Prepare for your driving exam</string>
+    <string name="stat_completed_value">12</string>
+    <string name="stat_completed_label">Completed</string>
+    <string name="stat_avg_score_value">89%</string>
+    <string name="stat_avg_score_label">Avg Score</string>
+    <string name="stat_this_week_value">3</string>
+    <string name="stat_this_week_label">This Week</string>
+    <string name="traffic_signs_title">Traffic Signs Test</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="traffic_signs_desc">Learn to identify common traffic signs and their meanings</string>
+    <string name="questions_25">25 questions</string>
+    <string name="duration_20_min">20 min</string>
+    <string name="start_test">Start Test</string>
+    <string name="road_rules_title">Road Rules Test</string>
+    <string name="road_rules_desc">Master the rules of the road and driving regulations</string>
+    <string name="questions_30">30 questions</string>
+    <string name="duration_25_min">25 min</string>
+
+    <!-- My Bookings Strings -->
+    <string name="my_bookings_title">My Bookings</string>
+    <string name="my_bookings_subtitle">Manage your driving sessions</string>
+    <string name="upcoming_tab">Upcoming</string>
+    <string name="completed_tab">Completed</string>
+    <string name="cancelled_tab">Cancelled</string>
+    <string name="booking_date_1">Nov 10, 2025</string>
+    <string name="booking_time_1">10:00 AM</string>
+    <string name="instructor_1">Sarah Johnson</string>
+    <string name="vehicle_1">Toyota Corolla</string>
+    <string name="reschedule">Reschedule</string>
+    <string name="cancel">Cancel</string>
+    <string name="booking_date_2">Nov 15, 2025</string>
+    <string name="booking_time_2">2:00 PM</string>
+    <string name="instructor_2">Michael Chen</string>
+    <string name="vehicle_2">Honda Civic</string>
+
+    <!-- Admin Dashboard Strings -->
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="control_center">Control Center</string>
+    <string name="dashboard_overview">Dashboard Overview</string>
+    <string name="user_management">User Management</string>
+    <string name="system_settings">System Settings</string>
+    <string name="notifications_alerts">Notifications &amp; Alerts</string>
+    <string name="reports_logs">Reports &amp; Logs</string>
+    <string name="system_status_label">System Status:</string>
+    <string name="system_status_online">Online</string>
+    <string name="system_status_offline">Offline</string>
+    <string name="uptime_99_9">Uptime: 99.9%</string>
+    <string name="main_content_placeholder">Main content goes here</string>
+    <string name="dashboard_icon">Dashboard Icon</string>
+    <string name="users_icon">Users Icon</string>
+    <string name="settings_icon">Settings Icon</string>
+    <string name="notifications_icon">Notifications Icon</string>
+    <string name="reports_icon">Reports Icon</string>
+
+    <!-- Add these to app/src/main/res/values/strings.xml -->
+    <string name="tests_label">Tests</string>
+    <string name="hours_value">24</string>         <!-- placeholder numeric/text value -->
+    <string name="hours_label">Hours</string>
+    <string name="progress_value">75%</string>    <!-- placeholder percent -->
+    <string name="progress_label">Progress</string>
+    <string name="logout">Logout</string>
+
+    <!-- ===== Missing profile-related strings (added to fix build errors) ===== -->
+    <string name="profile_avatar_initials">JS</string>
+    <string name="profile_name">John Smith</string>
+    <string name="profile_role">Driver</string>
+
+    <string name="personal_information">Personal Information</string>
+
+    <string name="full_name_label">Full name</string>
+    <string name="profile_email">john.smith@example.com</string>
+    <string name="profile_phone">+1 555-123-4567</string>
+    <string name="profile_license_id">ABC-123456</string>
+    <string name="profile_state">California</string>
+
+    <string name="email_label">Email</string>
+    <string name="phone_label">Phone</string>
+    <string name="license_id_label">License ID</string>
+    <string name="state_label">State</string>
+    <string name="role_label">Role</string>
+
+    <string name="edit_profile">Edit profile</string>
+    <string name="change_password">Change password</string>
+
+    <string name="your_progress">Your progress</string>
+    <string name="tests_value">5</string>
+
+    <!-- End of file -->
+</resources>

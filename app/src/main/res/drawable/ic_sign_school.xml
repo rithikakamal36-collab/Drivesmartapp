@@ -1,0 +1,54 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Red Triangular Border -->
+    <path
+        android:fillColor="#DC3545"
+        android:pathData="M 50,5 L 95,85 L 5,85 Z" />
+
+    <!-- White Inner Triangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 50,17 L 84,77 L 16,77 Z" />
+
+    <!-- School Child 1 (Taller, Left) -->
+    <!-- Head -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 42,32 A 2.5,2.5 0 1,1 41.9,32 Z" />
+    
+    <!-- Body/Limbs -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 36,44 L 42,38 L 47,44 M 42,38 L 42,49 M 38,58 L 42,49 L 45,58" />
+
+    <!-- School Child 2 (Smaller, Right) -->
+    <!-- Head -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 58,38 A 2,2 0 1,1 57.9,38 Z" />
+    
+    <!-- Body/Limbs -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 53,48 L 58,43 L 62,48 M 58,43 L 58,52 M 55,59 L 58,52 L 60,59" />
+
+    <!-- Connector (holding hands) -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M 45,43 C 48,45 50,45 53,46" />
+
+</vector>

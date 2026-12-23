@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Car Window/Side outline in grey -->
+    <path
+        android:strokeColor="#999999"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 15,20 L 15,80 M 15,60 L 5,60" />
+
+    <!-- Driver's Arm Extended Straight Out (Right) -->
+    <!-- Sleeve (Blue) -->
+    <path
+        android:strokeColor="#4D77FF"
+        android:strokeWidth="11"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 15,50 L 55,50" />
+
+    <!-- Bare Arm/Wrist (Peach/Tan) -->
+    <path
+        android:strokeColor="#FDD6B5"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 55,50 L 72,50" />
+
+    <!-- Hand with finger pointing straight out right -->
+    <path
+        android:fillColor="#FDD6B5"
+        android:pathData="M 72,45 C 72,45 88,45 88,50 C 88,55 72,55 72,55 Z" />
+
+    <!-- Pointing index finger detail -->
+    <path
+        android:strokeColor="#FDD6B5"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M 82,48 L 92,48" />
+
+</vector>

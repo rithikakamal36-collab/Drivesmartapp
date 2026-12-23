@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Car Window/Side outline in grey -->
+    <path
+        android:strokeColor="#999999"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 15,20 L 15,80 M 15,55 L 5,55" />
+
+    <!-- Driver's Arm Extended Straight Out (Stop / Slow down) -->
+    <!-- Sleeve (Blue) -->
+    <path
+        android:strokeColor="#4D77FF"
+        android:strokeWidth="11"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 15,46 L 50,46" />
+
+    <!-- Bare Arm/Wrist (Peach/Tan) -->
+    <path
+        android:strokeColor="#FDD6B5"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 50,46 L 68,46" />
+
+    <!-- Hand waved downward -->
+    <path
+        android:strokeColor="#FDD6B5"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M 68,46 L 79,60" />
+
+    <!-- Wave motion dashed lines indicating moving hand up and down -->
+    <path
+        android:strokeColor="#FF8C3A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M 83,43 C 88,48 88,57 83,62 M 88,46 C 92,51 92,54 88,59" />
+
+</vector>

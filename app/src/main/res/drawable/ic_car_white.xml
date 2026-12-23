@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- simple car icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,11c0,-1.1 0.9,-2 2,-2h1l1,-3h8l1,3h1c1.1,0 2,0.9 2,2v4c0,0.55 -0.45,1 -1,1h-1c-0.55,0 -1,-0.45 -1,-1v-0.5H6v0.5c0,0.55 -0.45,1 -1,1H4c-0.55,0 -1,-0.45 -1,-1v-4zM6.5,15.5a1.25,1.25 0 1,0 0,-2.5 1.25,1.25 0 0,0 0,2.5zM17.5,15.5a1.25,1.25 0 1,0 0,-2.5 1.25,1.25 0 0,0 0,2.5z" />
+</vector>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.drivesmart.HomeFragment"
+        android:label="Home" />
+
+    <activity
+        android:id="@+id/bookSlotFragment"
+        android:name="com.example.drivesmart.activity_book_slot"
+        android:label="Book Slot" />
+
+    <activity
+        android:id="@+id/rulesFragment"
+        android:name="com.example.drivesmart.activity_practice_test"
+        android:label="Rules" />
+
+    <!-- Changed back to fragment to use fragment_my_bookings.xml correctly -->
+    <fragment
+        android:id="@+id/myBookingsFragment"
+        android:name="com.example.drivesmart.MyBookingsFragment"
+        android:label="My Bookings"
+        tools:layout="@layout/fragment_my_bookings" />
+
+    <activity
+        android:id="@+id/profileFragment"
+        android:name="com.example.drivesmart.activity_profile"
+        android:label="Profile" />
+
+</navigation>

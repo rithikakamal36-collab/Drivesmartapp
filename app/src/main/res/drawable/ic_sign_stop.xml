@@ -1,0 +1,56 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Red Octagon Background -->
+    <path
+        android:fillColor="#DC3545"
+        android:pathData="M 30,5 L 70,5 L 95,30 L 95,70 L 70,95 L 30,95 L 5,70 L 5,30 Z" />
+
+    <!-- White Octagon Inner Border -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M 31,9 L 69,9 L 91,31 L 91,69 L 69,91 L 31,91 L 9,69 L 9,31 Z" />
+
+    <!-- STOP Text drawn with vectors -->
+    <!-- S -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 35,42 C 31,42 30,44 30,46 C 30,48 32,49 35,50 C 38,51 40,52 40,54 C 40,57 37,58 34,58 C 30,58 29,56 29,54" />
+
+    <!-- T -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 44,42 L 54,42 M 49,42 L 49,58" />
+
+    <!-- O -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 64,50 C 64,44 58,44 58,50 C 58,56 64,56 64,50 Z" />
+
+    <!-- P -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 69,58 L 69,42 L 77,42 C 81,42 81,49 77,49 L 69,49" />
+
+</vector>

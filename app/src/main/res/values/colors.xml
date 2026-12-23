@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray_text">#999999</color>
+    <color name="online_green">#28A745</color>
+    <color name="offline_red">#DC3545</color>
+    <color name="primary_orange">#FF8C3A</color>
+    <color name="background_cream">#FFF5EC</color>
+    <color name="nav_icon_default">#22333b</color>
+    <color name="nav_text_default">#22333b</color>
+</resources>

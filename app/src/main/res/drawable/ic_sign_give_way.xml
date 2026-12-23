@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Red Triangular Outer Border (Inverted) -->
+    <path
+        android:fillColor="#DC3545"
+        android:pathData="M 5,10 L 95,10 L 50,90 Z" />
+
+    <!-- White Inner Triangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 17,16 L 83,16 L 50,75 Z" />
+
+    <!-- Downward Arrow to denote Giving Way -->
+    <path
+        android:strokeColor="#DC3545"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M 50,22 L 50,55 M 38,44 L 50,56 L 62,44" />
+
+</vector>
